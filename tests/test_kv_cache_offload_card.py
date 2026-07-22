@@ -1,5 +1,7 @@
+import json
 from pathlib import Path
 import re
+import subprocess
 import unittest
 import xml.etree.ElementTree as ElementTree
 
@@ -13,6 +15,22 @@ ENGLISH_DESC = (
     "memory. The RISC-V RPU directs placement, eviction, and prefetch while "
     "descriptor-driven DMA moves data between tiers."
 )
+CHINESE_TITLE = "KV Cache 卸载至 CXL 内存"
+CHINESE_DESC = (
+    "将活跃 KV block 保留在 GPU HBM 中，把较冷的 block 移入可扩展的 CXL memory。"
+    "RISC-V RPU 负责放置、淘汰和预取决策，描述符驱动 DMA 在内存层级间移动数据。"
+)
+NODE_TRANSLATION_PROBE = r"""
+const vm = require("vm");
+const source = require("fs").readFileSync(0, "utf8");
+const context = {document: {addEventListener() {}}};
+vm.createContext(context);
+vm.runInContext(
+  source.replace("var translations =", "globalThis.__translations ="),
+  context
+);
+process.stdout.write(JSON.stringify(context.__translations));
+"""
 
 
 def local_name(tag):
@@ -37,6 +55,24 @@ class KVCacheOffloadCardTests(unittest.TestCase):
         start = cls.html.find("<!-- KV-Cache CXL Offload -->")
         end = cls.html.find("<!-- CXL/LPU Expansion -->", start)
         cls.card = cls.html[start:end] if start >= 0 and end > start else ""
+        cls.inline_scripts = re.findall(
+            r'<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>',
+            cls.html,
+            re.IGNORECASE | re.DOTALL,
+        )
+        translation_script = next(
+            script for script in cls.inline_scripts if "var translations =" in script
+        )
+        probe = subprocess.run(
+            ["node", "-e", NODE_TRANSLATION_PROBE],
+            input=translation_script,
+            universal_newlines=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        )
+        if probe.returncode != 0:
+            raise AssertionError(probe.stderr)
+        cls.translations = json.loads(probe.stdout)
 
     def parsed_card(self):
         self.assertTrue(self.card, "KV-cache offload card is missing")
@@ -141,6 +177,35 @@ class KVCacheOffloadCardTests(unittest.TestCase):
             r"(?:\d+(?:\.\d+)?\s*(?:%|x|×|ns|us|µs|ms|s|GB/s|Gb/s|GBps|"
             r"IOPS|TOPS|TFLOPS|tokens/(?:s|sec)))",
         )
+
+    def test_compute_card_translations_match_approved_copy(self):
+        expected = {
+            "en": {"computeTitle": ENGLISH_TITLE, "computeDesc": ENGLISH_DESC},
+            "zh": {"computeTitle": CHINESE_TITLE, "computeDesc": CHINESE_DESC},
+        }
+        for language, values in expected.items():
+            products = self.translations[language]["products"]
+            for key, value in values.items():
+                self.assertEqual(
+                    value,
+                    products[key],
+                    "%s.products.%s" % (language, key),
+                )
+
+    def test_all_inline_javascript_parses(self):
+        for index, script in enumerate(self.inline_scripts):
+            result = subprocess.run(
+                ["node", "--check"],
+                input=script,
+                universal_newlines=True,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+            )
+            self.assertEqual(
+                0,
+                result.returncode,
+                "inline script %d failed syntax check:\n%s" % (index, result.stderr),
+            )
 
 
 if __name__ == "__main__":
