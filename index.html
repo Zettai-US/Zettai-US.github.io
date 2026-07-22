@@ -352,26 +352,50 @@
 
             <!-- Platform Building Blocks -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <!-- Compute Platform -->
+                <!-- KV-Cache CXL Offload -->
                 <div class="border border-slate-200 rounded-lg p-6 hover:shadow-md transition-shadow">
                     <div class="mb-4">
-                        <svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                            <ellipse cx="50" cy="50" rx="35" ry="25" fill="#95e1d3" stroke="#4ecdc4" stroke-width="2"/>
-                            <ellipse cx="35" cy="48" rx="20" ry="15" fill="#95e1d3"/>
-                            <ellipse cx="65" cy="48" rx="20" ry="15" fill="#95e1d3"/>
-                            <circle cx="40" cy="45" r="2" fill="#333"/>
-                            <circle cx="60" cy="45" r="2" fill="#333"/>
-                            <path d="M 38 52 Q 50 58 62 52" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        <svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                            <defs>
+                                <marker id="kv-card-offload-arrow" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto">
+                                    <polygon points="0 0, 7 3, 0 6" fill="#f59e0b"/>
+                                </marker>
+                                <marker id="kv-card-prefetch-arrow" markerWidth="7" markerHeight="6" refX="6" refY="3" orient="auto">
+                                    <polygon points="0 0, 7 3, 0 6" fill="#14b8a6"/>
+                                </marker>
+                            </defs>
+
+                            <g data-tier="gpu-hbm">
+                                <rect x="5" y="25" width="24" height="50" rx="5" fill="#8b5cf6" stroke="#6d28d9" stroke-width="2"/>
+                                <rect x="10" y="32" width="14" height="7" rx="2" fill="#ddd6fe"/>
+                                <rect x="10" y="46" width="14" height="7" rx="2" fill="#c4b5fd"/>
+                                <rect x="10" y="60" width="14" height="7" rx="2" fill="#a78bfa"/>
+                            </g>
+
+                            <g data-controller="rpu-dma">
+                                <circle cx="50" cy="50" r="12" fill="#fbbf24" stroke="#d97706" stroke-width="2"/>
+                                <path d="M 44 50 H 56 M 50 44 V 56" stroke="#78350f" stroke-width="2.5" stroke-linecap="round"/>
+                            </g>
+
+                            <g data-tier="cxl-memory">
+                                <rect x="71" y="18" width="24" height="64" rx="5" fill="#10b981" stroke="#047857" stroke-width="2"/>
+                                <rect x="76" y="27" width="14" height="9" rx="2" fill="#d1fae5"/>
+                                <rect x="76" y="45" width="14" height="9" rx="2" fill="#a7f3d0"/>
+                                <rect x="76" y="63" width="14" height="9" rx="2" fill="#6ee7b7"/>
+                            </g>
+
+                            <path data-flow="offload" d="M 29 37 C 40 25, 60 25, 71 37" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round" marker-end="url(#kv-card-offload-arrow)"/>
+                            <path data-flow="prefetch" d="M 71 63 C 60 75, 40 75, 29 63" fill="none" stroke="#14b8a6" stroke-width="3" stroke-linecap="round" marker-end="url(#kv-card-prefetch-arrow)"/>
                         </svg>
                     </div>
-                    <h3 class="text-xl font-serif font-bold text-slate-900 mb-2" data-i18n="products.computeTitle">RISCV + XPU Compute Platform</h3>
+                    <h3 class="text-xl font-serif font-bold text-slate-900 mb-2" data-i18n="products.computeTitle">KV-Cache Offload to CXL Memory</h3>
                     <p class="text-sm text-slate-600 mb-4 leading-relaxed" data-i18n="products.computeDesc">
-                        A server-class compute base for generic agentic workloads, cloud-native virtualization, secure sandboxes, model inference, vector processing, and local deployment. It provides the RISCV, memory, I/O, and XPU acceleration foundation of the zett.ai platform.
+                        Keep active KV blocks in GPU HBM and move colder blocks to scalable CXL memory. The RISC-V RPU directs placement, eviction, and prefetch while descriptor-driven DMA moves data between tiers.
                     </p>
                     <div class="flex flex-wrap gap-2 mb-4">
-                        <span class="bg-slate-100 text-slate-700 text-xs font-mono font-medium px-2.5 py-1 rounded">Server CPU</span>
-                        <span class="bg-slate-100 text-slate-700 text-xs font-mono font-medium px-2.5 py-1 rounded">XPU Runtime</span>
-                        <span class="bg-slate-100 text-slate-700 text-xs font-mono font-medium px-2.5 py-1 rounded">DDR5 + PCIe Gen5</span>
+                        <span class="bg-slate-100 text-slate-700 text-xs font-mono font-medium px-2.5 py-1 rounded">GPU HBM</span>
+                        <span class="bg-slate-100 text-slate-700 text-xs font-mono font-medium px-2.5 py-1 rounded">RPU + DMA</span>
+                        <span class="bg-slate-100 text-slate-700 text-xs font-mono font-medium px-2.5 py-1 rounded">CXL Memory</span>
                     </div>
                     <a href="#resources" class="inline-flex items-center gap-1.5 text-sm font-medium text-brand-600 hover:text-brand-800 transition-colors">
                         <i data-lucide="file-text" class="w-4 h-4"></i>
