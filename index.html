@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>zett.ai - RISCV + XPU Agentic Workload Infrastructure</title>
+    <title>zett.ai - Pool Everything. Oversubscribe Everything.</title>
 
-    <meta name="description" content="zett.ai builds RISCV + XPU infrastructure for generic agentic workloads that need RISCV orchestration, accelerator runtime, CXL memory expansion, and high-speed data movement.">
-    <meta property="og:title" content="zett.ai | RISCV + XPU Agentic Workload Infrastructure">
-    <meta property="og:description" content="Server-class RISCV orchestration, programmable XPU acceleration, CXL memory expansion, and LPU data movement for agentic workload platforms.">
+    <meta name="description" content="zett.ai turns GPU HBM, host DRAM, CXL memory, accelerators, storage, and data paths into a policy-managed rack-scale resource fabric for agentic AI.">
+    <meta property="og:title" content="zett.ai | Pool Everything. Oversubscribe Everything.">
+    <meta property="og:description" content="A CXL-native resource fabric for pooling memory, accelerators, storage, and data paths—with policy-controlled oversubscription.">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
 
@@ -84,7 +84,7 @@
 
                 <!-- Desktop Menu -->
                 <div class="hidden md:flex items-center space-x-4 text-sm font-medium lg:space-x-7">
-                    <a href="#products" class="text-slate-600 hover:text-brand-700 transition-colors" data-i18n="nav.products">Products</a>
+                    <a href="#pooling" class="text-slate-600 hover:text-brand-700 transition-colors" data-i18n="nav.fabric">Pooling</a>
                     <a href="lease/" class="text-slate-600 hover:text-brand-700 transition-colors" data-i18n="nav.lease">Leasing</a>
                     <a href="forum/" class="text-slate-600 hover:text-brand-700 transition-colors" data-i18n="nav.forum">Forum</a>
                     <a href="agent-api/" class="text-slate-600 hover:text-brand-700 transition-colors" data-i18n="nav.agentApi">Agent API</a>
@@ -107,7 +107,7 @@
         <!-- Mobile Menu Panel -->
         <div class="hidden md:hidden border-t border-slate-100 bg-white" id="mobile-menu">
             <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 shadow-lg">
-                <a href="#products" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-brand-700 hover:bg-slate-50" data-i18n="nav.products">Products</a>
+                <a href="#pooling" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-brand-700 hover:bg-slate-50" data-i18n="nav.fabric">Pooling</a>
                 <a href="lease/" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-brand-700 hover:bg-slate-50" data-i18n="nav.lease">Leasing</a>
                 <a href="forum/" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-brand-700 hover:bg-slate-50" data-i18n="nav.forum">Forum</a>
                 <a href="agent-api/" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-brand-700 hover:bg-slate-50" data-i18n="nav.agentApi">Agent API</a>
@@ -126,7 +126,7 @@
             <div class="absolute left-0 right-0 top-0 -z-10 m-auto h-[310px] w-[310px] rounded-full bg-brand-500 opacity-20 blur-[100px]"></div>
         </div>
         <div class="absolute right-6 top-28 hidden xl:block">
-            <a href="mailto:vickie@zettai.us?subject=Agentic%20Workload%20Infrastructure%20Inquiry" class="group flex items-center gap-3 rounded-md border border-brand-200 bg-white/80 px-4 py-3 text-left shadow-sm backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md">
+            <a href="mailto:vickie@zettai.us?subject=CXL%20Pooling%20and%20Oversubscription%20Inquiry" class="group flex items-center gap-3 rounded-md border border-brand-200 bg-white/80 px-4 py-3 text-left shadow-sm backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md">
                 <svg width="52" height="42" viewBox="0 0 104 84" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="flex-shrink-0">
                     <rect x="24" y="16" width="56" height="52" rx="10" fill="#7c3aed" stroke="#4c1d95" stroke-width="3"/>
                     <rect x="35" y="27" width="34" height="10" rx="3" fill="#e0e7ff"/>
@@ -138,9 +138,9 @@
                     <circle cx="52" cy="76" r="4" fill="#8b5cf6"/>
                 </svg>
                 <span>
-                    <span class="block text-xs font-mono font-bold uppercase tracking-wide text-brand-700" data-i18n="hero.inquiryEyebrow">Workload Inquiry</span>
-                    <span class="block text-sm font-semibold text-slate-900" data-i18n="hero.inquiryTitle">RISCV + XPU + CXL</span>
-                    <span class="block text-xs text-slate-500" data-i18n="hero.inquiryDesc">Agentic systems and integration support</span>
+                    <span class="block text-xs font-mono font-bold uppercase tracking-wide text-brand-700" data-i18n="hero.inquiryEyebrow">Fabric Inquiry</span>
+                    <span class="block text-sm font-semibold text-slate-900" data-i18n="hero.inquiryTitle">Rack-scale CXL fabric</span>
+                    <span class="block text-xs text-slate-500" data-i18n="hero.inquiryDesc">Pooling, tiering, and integration support</span>
                 </span>
             </a>
         </div>
@@ -149,7 +149,7 @@
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-600 text-xs font-mono font-medium mb-6">
                 <span class="font-bold text-brand-700">ZETTAI</span>
                 <span class="text-slate-300">|</span>
-                <span data-i18n="hero.badge">AGENTIC WORKLOAD INFRASTRUCTURE</span>
+                <span data-i18n="hero.badge">CXL-NATIVE RESOURCE FABRIC</span>
             </div>
 
             <!-- Mascot -->
@@ -173,42 +173,192 @@
             </div>
 
             <h1 class="text-4xl md:text-6xl font-serif font-bold text-slate-900 tracking-tight mb-4">
-                <span data-i18n="hero.title">RISCV + XPU Infrastructure for Agentic Workloads</span>
+                <span data-i18n="hero.title">Pool Everything. Oversubscribe Everything.</span>
             </h1>
-            <p class="text-xl md:text-2xl text-slate-600 font-light mb-4 max-w-3xl mx-auto" data-i18n-html="hero.subtitle">
-                Server-class RISCV orchestration, programmable XPU acceleration, and CXL/LPU expansion <br class="hidden md:block" />
-                for tool-using agents, automation, and long-running AI workflows
+            <p class="text-xl md:text-2xl text-slate-600 font-light mb-4 max-w-3xl mx-auto" data-i18n="hero.subtitle">
+                Make the rack—not the node—the unit of allocation for AI infrastructure.
             </p>
             <p class="text-lg text-slate-500 mb-8" data-i18n="hero.description">
-                zett.ai brings RISCV scheduling, XPU acceleration, large-memory expansion, and high-speed data movement into one deployable platform for coding agents, research agents, browser/tool automation, RAG, and memory-heavy AI services.
+                Pool GPU HBM, host DRAM, CXL memory, accelerators, NVMe, and data paths. Keep hot work close to compute, move colder state through policy-managed tiers, and share non-coincident peaks without giving up quotas, QoS, telemetry, or failure isolation.
             </p>
 
             <div class="flex flex-col md:flex-row justify-center items-center gap-4 md:gap-12 text-slate-700 font-mono text-sm border-t border-b border-slate-100 py-6 bg-white/50 backdrop-blur-sm">
                 <div class="flex items-center gap-2">
-                    <i data-lucide="zap" class="w-5 h-5 text-brand-600"></i>
-                    <span data-i18n="hero.statCpu">RISCV orchestration</span>
+                    <i data-lucide="layers" class="w-5 h-5 text-brand-600"></i>
+                    <span data-i18n="hero.statMemory">Pool memory</span>
                 </div>
                 <div class="flex items-center gap-2">
                     <i data-lucide="cpu" class="w-5 h-5 text-brand-600"></i>
-                    <span data-i18n="hero.statXpu">XPU acceleration</span>
+                    <span data-i18n="hero.statAccelerators">Pool accelerators</span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <i data-lucide="battery-charging" class="w-5 h-5 text-brand-600"></i>
-                    <span data-i18n="hero.statCxl">CXL memory fabric</span>
+                    <i data-lucide="shield-check" class="w-5 h-5 text-brand-600"></i>
+                    <span data-i18n="hero.statPolicy">Oversubscribe with policy</span>
                 </div>
             </div>
-            <a href="mailto:vickie@zettai.us?subject=Agentic%20Workload%20Infrastructure%20Inquiry" class="mt-6 inline-flex items-center gap-2 rounded-md border border-brand-200 bg-white/80 px-4 py-2 text-sm font-medium text-brand-700 shadow-sm backdrop-blur-sm transition-colors hover:border-brand-300 hover:bg-brand-50 xl:hidden">
-                <span class="font-bold" data-i18n="hero.inquiryEyebrow">Workload Inquiry</span>
+            <a href="mailto:vickie@zettai.us?subject=CXL%20Pooling%20and%20Oversubscription%20Inquiry" class="mt-6 inline-flex items-center gap-2 rounded-md border border-brand-200 bg-white/80 px-4 py-2 text-sm font-medium text-brand-700 shadow-sm backdrop-blur-sm transition-colors hover:border-brand-300 hover:bg-brand-50 xl:hidden">
+                <span class="font-bold" data-i18n="hero.inquiryEyebrow">Fabric Inquiry</span>
                 <span class="text-slate-400">|</span>
-                <span data-i18n="hero.inquiryTitle">RISCV + XPU + CXL</span>
+                <span data-i18n="hero.inquiryTitle">Rack-scale CXL fabric</span>
                 <span class="text-slate-400">|</span>
-                <span data-i18n="hero.inquiryShort">Agentic system integration</span>
+                <span data-i18n="hero.inquiryShort">Pooling and tiering</span>
             </a>
         </div>
     </header>
 
     <!-- Main Content -->
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-0">
+
+        <!-- Pooling & Oversubscription -->
+        <section id="pooling" class="mb-20 scroll-mt-24">
+            <div class="overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 shadow-xl">
+                <div class="px-6 py-10 text-white md:px-10 md:py-12">
+                    <div class="max-w-3xl">
+                        <p class="mb-3 text-xs font-mono font-bold uppercase tracking-[0.18em] text-brand-200" data-i18n="pooling.eyebrow">FROM FRAGMENTED HOSTS TO A SHARED RACK</p>
+                        <h2 class="text-3xl font-serif font-bold tracking-tight md:text-4xl" data-i18n="pooling.title">The rack, not the node, is the unit of allocation.</h2>
+                        <p class="mt-5 text-base leading-relaxed text-slate-300 md:text-lg" data-i18n="pooling.desc">
+                            Isolated servers strand memory and accelerators behind host boundaries. Zettai groups capacity into workload-scoped CXL regions, then lets the runtime place, migrate, reclaim, and reassign resources across the rack.
+                        </p>
+                    </div>
+
+                    <div class="mt-10 grid gap-5 md:grid-cols-2">
+                        <article class="rounded-xl border border-brand-400/40 bg-brand-500/10 p-6">
+                            <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-brand-500/20 text-brand-200">
+                                <i data-lucide="combine" class="h-5 w-5"></i>
+                            </div>
+                            <h3 class="text-2xl font-serif font-bold" data-i18n="pooling.poolTitle">Pool Everything.</h3>
+                            <p class="mt-3 text-sm leading-relaxed text-slate-300" data-i18n="pooling.poolDesc">
+                                Memory, accelerators, storage, and data paths become independently assignable pools instead of fixed host inventory.
+                            </p>
+                        </article>
+                        <article class="rounded-xl border border-teal-400/40 bg-teal-500/10 p-6">
+                            <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-teal-500/20 text-teal-200">
+                                <i data-lucide="gauge" class="h-5 w-5"></i>
+                            </div>
+                            <h3 class="text-2xl font-serif font-bold" data-i18n="pooling.oversubscribeTitle">Oversubscribe Everything.</h3>
+                            <p class="mt-3 text-sm leading-relaxed text-slate-300" data-i18n="pooling.oversubscribeDesc">
+                                Expose a larger logical resource envelope than the physical hot tier by sharing non-coincident peaks and backing colder work with lower-cost tiers.
+                            </p>
+                        </article>
+                    </div>
+                </div>
+
+                <div class="space-y-12 bg-white px-6 py-10 md:px-10 md:py-12">
+                    <div>
+                        <div class="max-w-3xl">
+                            <p class="mb-2 text-xs font-mono font-bold uppercase tracking-[0.18em] text-brand-700" data-i18n="pooling.resourcesEyebrow">INDEPENDENT RESOURCE POOLS</p>
+                            <h3 class="text-2xl font-serif font-bold text-slate-900" data-i18n="pooling.resourcesTitle">Break the host boundary without erasing the safety boundary.</h3>
+                            <p class="mt-3 text-sm leading-relaxed text-slate-600" data-i18n="pooling.resourcesDesc">
+                                Each resource class can be discovered, leased, reassigned, and reclaimed independently while tenants retain scoped ownership.
+                            </p>
+                        </div>
+
+                        <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                            <article data-resource-pool="memory" class="rounded-xl border border-slate-200 bg-slate-50 p-5">
+                                <i data-lucide="layers-3" class="h-6 w-6 text-brand-600"></i>
+                                <h4 class="mt-4 font-serif text-lg font-bold text-slate-900" data-i18n="pooling.memoryTitle">Memory</h4>
+                                <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="pooling.memoryDesc">Treat GPU HBM, host DRAM, CXL DDR, and NVMe as placement tiers for KV cache, embeddings, and agent state.</p>
+                            </article>
+                            <article data-resource-pool="accelerators" class="rounded-xl border border-slate-200 bg-slate-50 p-5">
+                                <i data-lucide="cpu" class="h-6 w-6 text-brand-600"></i>
+                                <h4 class="mt-4 font-serif text-lg font-bold text-slate-900" data-i18n="pooling.acceleratorsTitle">Accelerators</h4>
+                                <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="pooling.acceleratorsDesc">Assign GPU, LPU, XPU, and RPU capacity by workload instead of leaving idle devices pinned to one host.</p>
+                            </article>
+                            <article data-resource-pool="storage" class="rounded-xl border border-slate-200 bg-slate-50 p-5">
+                                <i data-lucide="database" class="h-6 w-6 text-brand-600"></i>
+                                <h4 class="mt-4 font-serif text-lg font-bold text-slate-900" data-i18n="pooling.storageTitle">Storage</h4>
+                                <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="pooling.storageDesc">Use pooled NVMe for checkpoints, artifacts, datasets, and SSD-backed cold pages rather than provisioning every node for its peak.</p>
+                            </article>
+                            <article data-resource-pool="data-path" class="rounded-xl border border-slate-200 bg-slate-50 p-5">
+                                <i data-lucide="network" class="h-6 w-6 text-brand-600"></i>
+                                <h4 class="mt-4 font-serif text-lg font-bold text-slate-900" data-i18n="pooling.dataPathTitle">Data Path</h4>
+                                <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="pooling.dataPathDesc">Program CXL switch routes, scoped memory windows, message queues, and DMA descriptors as a managed fabric service.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <div class="rounded-xl border border-slate-200 bg-slate-50 p-5 md:p-7">
+                        <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+                            <div class="max-w-2xl">
+                                <p class="mb-2 text-xs font-mono font-bold uppercase tracking-[0.18em] text-brand-700" data-i18n="pooling.tiersEyebrow">TEMPERATURE-AWARE PLACEMENT</p>
+                                <h3 class="text-2xl font-serif font-bold text-slate-900" data-i18n="pooling.tiersTitle">Keep the working set hot. Pool the rest.</h3>
+                            </div>
+                            <p class="max-w-md text-sm leading-relaxed text-slate-600" data-i18n="pooling.tiersDesc">The runtime follows access heat and service objectives instead of pretending every tier has HBM latency.</p>
+                        </div>
+
+                        <div class="mt-7 grid gap-3 md:grid-cols-4">
+                            <article data-memory-tier="hot" class="rounded-lg border border-slate-900 bg-slate-900 p-4 text-white">
+                                <span class="text-xs font-mono font-bold uppercase tracking-wider text-rose-300" data-i18n="pooling.hotLabel">HOT</span>
+                                <h4 class="mt-2 font-bold" data-i18n="pooling.hotTitle">GPU HBM</h4>
+                                <p class="mt-2 text-xs leading-relaxed text-slate-300" data-i18n="pooling.hotDesc">Active KV blocks and latency-critical tensors.</p>
+                            </article>
+                            <article data-memory-tier="warm" class="rounded-lg border border-brand-200 bg-white p-4">
+                                <span class="text-xs font-mono font-bold uppercase tracking-wider text-brand-700" data-i18n="pooling.warmLabel">WARM</span>
+                                <h4 class="mt-2 font-bold text-slate-900" data-i18n="pooling.warmTitle">Host DRAM</h4>
+                                <p class="mt-2 text-xs leading-relaxed text-slate-600" data-i18n="pooling.warmDesc">Recent context, runtime state, and metadata.</p>
+                            </article>
+                            <article data-memory-tier="cold" class="rounded-lg border border-teal-200 bg-teal-50 p-4">
+                                <span class="text-xs font-mono font-bold uppercase tracking-wider text-teal-700" data-i18n="pooling.coldLabel">COLD</span>
+                                <h4 class="mt-2 font-bold text-slate-900" data-i18n="pooling.coldTitle">CXL Memory</h4>
+                                <p class="mt-2 text-xs leading-relaxed text-slate-600" data-i18n="pooling.coldDesc">Pooled KV cache, embeddings, and agent memory.</p>
+                            </article>
+                            <article data-memory-tier="capacity" class="rounded-lg border border-amber-200 bg-amber-50 p-4">
+                                <span class="text-xs font-mono font-bold uppercase tracking-wider text-amber-700" data-i18n="pooling.capacityLabel">CAPACITY</span>
+                                <h4 class="mt-2 font-bold text-slate-900" data-i18n="pooling.capacityTitle">NVMe</h4>
+                                <p class="mt-2 text-xs leading-relaxed text-slate-600" data-i18n="pooling.capacityDesc">Checkpoints, artifacts, datasets, and cold pages.</p>
+                            </article>
+                        </div>
+
+                        <div class="mt-4 flex items-center justify-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-slate-500">
+                            <i data-lucide="arrow-left-right" class="h-4 w-4"></i>
+                            <span data-i18n="pooling.flowLabel">MIGRATE · PREFETCH · RECLAIM</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="max-w-3xl">
+                            <p class="mb-2 text-xs font-mono font-bold uppercase tracking-[0.18em] text-brand-700" data-i18n="pooling.controlEyebrow">POLICY-DRIVEN CONTROL PLANE</p>
+                            <h3 class="text-2xl font-serif font-bold text-slate-900" data-i18n="pooling.controlTitle">Oversubscription works only when contention is controlled.</h3>
+                        </div>
+                        <div class="mt-6 grid gap-4 md:grid-cols-3">
+                            <article data-fabric-control="fabric-manager" class="rounded-xl border border-slate-200 p-5">
+                                <h4 class="flex items-center gap-2 font-bold text-slate-900">
+                                    <i data-lucide="route" class="h-5 w-5 text-brand-600"></i>
+                                    <span data-i18n="pooling.fabricManagerTitle">Fabric Manager</span>
+                                </h4>
+                                <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="pooling.fabricManagerDesc">Discovers capacity, allocates workload-scoped regions, programs routes, and manages leases.</p>
+                            </article>
+                            <article data-fabric-control="rpu-dma" class="rounded-xl border border-slate-200 p-5">
+                                <h4 class="flex items-center gap-2 font-bold text-slate-900">
+                                    <i data-lucide="shuffle" class="h-5 w-5 text-brand-600"></i>
+                                    <span data-i18n="pooling.rpuDmaTitle">RPU + DMA</span>
+                                </h4>
+                                <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="pooling.rpuDmaDesc">Tracks heat, then evicts, prefetches, and migrates data between HBM, DRAM, CXL memory, and NVMe.</p>
+                            </article>
+                            <article data-fabric-control="qos-telemetry" class="rounded-xl border border-slate-200 p-5">
+                                <h4 class="flex items-center gap-2 font-bold text-slate-900">
+                                    <i data-lucide="shield-check" class="h-5 w-5 text-brand-600"></i>
+                                    <span data-i18n="pooling.qosTitle">QoS + Telemetry</span>
+                                </h4>
+                                <p class="mt-2 text-sm leading-relaxed text-slate-600" data-i18n="pooling.qosDesc">Applies quota and admission control, observes contention, and preserves tenant and failure isolation.</p>
+                            </article>
+                        </div>
+                    </div>
+
+                    <aside class="rounded-xl border border-amber-200 bg-amber-50 p-5 md:flex md:items-start md:gap-4">
+                        <i data-lucide="triangle-alert" class="h-6 w-6 flex-shrink-0 text-amber-700"></i>
+                        <div class="mt-3 md:mt-0">
+                            <h3 class="font-serif text-lg font-bold text-slate-900" data-i18n="pooling.guardrailTitle">Policy, not a promise of free capacity.</h3>
+                            <p class="mt-1 text-sm leading-relaxed text-slate-700" data-i18n="pooling.guardrailDesc">Fabric Manager admission control enforces tenant quotas, QoS, telemetry, ownership, and failure isolation before capacity is committed.</p>
+                        </div>
+                    </aside>
+
+                    <p class="border-l-2 border-brand-400 pl-4 text-sm leading-relaxed text-slate-600" data-i18n="pooling.boundary">
+                        NVLink/NVSwitch stays inside the GPU domain. CXL capacity is exposed through workload-scoped regions, not one globally coherent domain; FPGA/RPU DMA and staged transfers move data between tiers.
+                    </p>
+                </div>
+            </div>
+        </section>
 
         <!-- Products Section -->
         <section id="products" class="space-y-10 mb-20">
@@ -758,7 +908,7 @@
             var translations = {
                 en: {
                     nav: {
-                        products: 'Products',
+                        fabric: 'Pooling',
                         architecture: 'Architecture',
                         capabilities: 'Capabilities',
                         resources: 'Resources',
@@ -770,17 +920,64 @@
                         contact: 'Contact'
                     },
                     hero: {
-                        inquiryEyebrow: 'Workload Inquiry',
-                        inquiryTitle: 'RISCV + XPU + CXL',
-                        inquiryDesc: 'Agentic systems and integration support',
-                        inquiryShort: 'Agentic system integration',
-                        badge: 'AGENTIC WORKLOAD INFRASTRUCTURE',
-                        title: 'RISCV + XPU Infrastructure for Agentic Workloads',
-                        subtitle: 'Server-class RISCV orchestration, programmable XPU acceleration, and CXL/LPU expansion <br class="hidden md:block" /> for tool-using agents, automation, and long-running AI workflows',
-                        description: 'zett.ai brings RISCV scheduling, XPU acceleration, large-memory expansion, and high-speed data movement into one deployable platform for coding agents, research agents, browser/tool automation, RAG, and memory-heavy AI services.',
-                        statCpu: 'RISCV orchestration',
-                        statXpu: 'XPU acceleration',
-                        statCxl: 'CXL memory fabric'
+                        inquiryEyebrow: 'Fabric Inquiry',
+                        inquiryTitle: 'Rack-scale CXL fabric',
+                        inquiryDesc: 'Pooling, tiering, and integration support',
+                        inquiryShort: 'Pooling and tiering',
+                        badge: 'CXL-NATIVE RESOURCE FABRIC',
+                        title: 'Pool Everything. Oversubscribe Everything.',
+                        subtitle: 'Make the rack—not the node—the unit of allocation for AI infrastructure.',
+                        description: 'Pool GPU HBM, host DRAM, CXL memory, accelerators, NVMe, and data paths. Keep hot work close to compute, move colder state through policy-managed tiers, and share non-coincident peaks without giving up quotas, QoS, telemetry, or failure isolation.',
+                        statMemory: 'Pool memory',
+                        statAccelerators: 'Pool accelerators',
+                        statPolicy: 'Oversubscribe with policy'
+                    },
+                    pooling: {
+                        eyebrow: 'FROM FRAGMENTED HOSTS TO A SHARED RACK',
+                        title: 'The rack, not the node, is the unit of allocation.',
+                        desc: 'Isolated servers strand memory and accelerators behind host boundaries. Zettai groups capacity into workload-scoped CXL regions, then lets the runtime place, migrate, reclaim, and reassign resources across the rack.',
+                        poolTitle: 'Pool Everything.',
+                        poolDesc: 'Memory, accelerators, storage, and data paths become independently assignable pools instead of fixed host inventory.',
+                        oversubscribeTitle: 'Oversubscribe Everything.',
+                        oversubscribeDesc: 'Expose a larger logical resource envelope than the physical hot tier by sharing non-coincident peaks and backing colder work with lower-cost tiers.',
+                        resourcesEyebrow: 'INDEPENDENT RESOURCE POOLS',
+                        resourcesTitle: 'Break the host boundary without erasing the safety boundary.',
+                        resourcesDesc: 'Each resource class can be discovered, leased, reassigned, and reclaimed independently while tenants retain scoped ownership.',
+                        memoryTitle: 'Memory',
+                        memoryDesc: 'Treat GPU HBM, host DRAM, CXL DDR, and NVMe as placement tiers for KV cache, embeddings, and agent state.',
+                        acceleratorsTitle: 'Accelerators',
+                        acceleratorsDesc: 'Assign GPU, LPU, XPU, and RPU capacity by workload instead of leaving idle devices pinned to one host.',
+                        storageTitle: 'Storage',
+                        storageDesc: 'Use pooled NVMe for checkpoints, artifacts, datasets, and SSD-backed cold pages rather than provisioning every node for its peak.',
+                        dataPathTitle: 'Data Path',
+                        dataPathDesc: 'Program CXL switch routes, scoped memory windows, message queues, and DMA descriptors as a managed fabric service.',
+                        tiersEyebrow: 'TEMPERATURE-AWARE PLACEMENT',
+                        tiersTitle: 'Keep the working set hot. Pool the rest.',
+                        tiersDesc: 'The runtime follows access heat and service objectives instead of pretending every tier has HBM latency.',
+                        hotLabel: 'HOT',
+                        hotTitle: 'GPU HBM',
+                        hotDesc: 'Active KV blocks and latency-critical tensors.',
+                        warmLabel: 'WARM',
+                        warmTitle: 'Host DRAM',
+                        warmDesc: 'Recent context, runtime state, and metadata.',
+                        coldLabel: 'COLD',
+                        coldTitle: 'CXL Memory',
+                        coldDesc: 'Pooled KV cache, embeddings, and agent memory.',
+                        capacityLabel: 'CAPACITY',
+                        capacityTitle: 'NVMe',
+                        capacityDesc: 'Checkpoints, artifacts, datasets, and cold pages.',
+                        flowLabel: 'MIGRATE · PREFETCH · RECLAIM',
+                        controlEyebrow: 'POLICY-DRIVEN CONTROL PLANE',
+                        controlTitle: 'Oversubscription works only when contention is controlled.',
+                        fabricManagerTitle: 'Fabric Manager',
+                        fabricManagerDesc: 'Discovers capacity, allocates workload-scoped regions, programs routes, and manages leases.',
+                        rpuDmaTitle: 'RPU + DMA',
+                        rpuDmaDesc: 'Tracks heat, then evicts, prefetches, and migrates data between HBM, DRAM, CXL memory, and NVMe.',
+                        qosTitle: 'QoS + Telemetry',
+                        qosDesc: 'Applies quota and admission control, observes contention, and preserves tenant and failure isolation.',
+                        guardrailTitle: 'Policy, not a promise of free capacity.',
+                        guardrailDesc: 'Fabric Manager admission control enforces tenant quotas, QoS, telemetry, ownership, and failure isolation before capacity is committed.',
+                        boundary: 'NVLink/NVSwitch stays inside the GPU domain. CXL capacity is exposed through workload-scoped regions, not one globally coherent domain; FPGA/RPU DMA and staged transfers move data between tiers.'
                     },
                     products: {
                         eyebrow: 'Agentic Platform System',
@@ -907,7 +1104,7 @@
                 },
                 zh: {
                     nav: {
-                        products: '产品',
+                        fabric: '资源池化',
                         architecture: '架构',
                         capabilities: '能力',
                         resources: '资源',
@@ -919,17 +1116,64 @@
                         contact: '联系'
                     },
                     hero: {
-                        inquiryEyebrow: '负载咨询',
-                        inquiryTitle: 'RISCV + XPU + CXL',
-                        inquiryDesc: 'Agentic 系统与集成支持',
-                        inquiryShort: 'Agentic 系统集成',
-                        badge: 'AGENTIC WORKLOAD 基础设施',
-                        title: '面向 Agentic Workloads 的 RISCV + XPU 基础设施',
-                        subtitle: '服务器级 RISCV 编排、可编程 XPU 加速与 CXL/LPU 扩展 <br class="hidden md:block" /> 面向工具调用 Agent、自动化和长时间运行的 AI 工作流',
-                        description: 'zett.ai 将 RISCV 调度、XPU 加速、大内存扩展和高速数据移动整合到一个可部署平台，服务 Coding Agent、研究 Agent、浏览器/工具自动化、RAG 和内存密集型 AI 服务。',
-                        statCpu: 'RISCV 编排',
-                        statXpu: 'XPU 加速',
-                        statCxl: 'CXL 内存结构'
+                        inquiryEyebrow: 'Fabric 咨询',
+                        inquiryTitle: '机架级 CXL Fabric',
+                        inquiryDesc: '资源池化、分层与集成支持',
+                        inquiryShort: '资源池化与分层',
+                        badge: 'CXL 原生资源 Fabric',
+                        title: '池化一切，超配一切。',
+                        subtitle: '让机架而不是单个节点，成为 AI 基础设施的资源分配单元。',
+                        description: '将 GPU HBM、主机 DRAM、CXL 内存、加速器、NVMe 与数据路径纳入共享资源池。热负载贴近计算，冷状态按策略跨层迁移，在保留配额、QoS、遥测与故障隔离的前提下共享非同时峰值。',
+                        statMemory: '内存池化',
+                        statAccelerators: '加速器池化',
+                        statPolicy: '策略化超配'
+                    },
+                    pooling: {
+                        eyebrow: '从资源孤岛到共享机架',
+                        title: '让机架而不是节点，成为资源分配单元。',
+                        desc: '孤立服务器把内存与加速器锁在主机边界内，造成容量闲置。Zettai 将资源组织为面向工作负载的 CXL region，再由 runtime 在机架范围内放置、迁移、回收和重新分配。',
+                        poolTitle: '池化一切。',
+                        poolDesc: '将内存、加速器、存储与数据路径拆分为可独立分配的资源池，而不是固定绑定到某台主机。',
+                        oversubscribeTitle: '超配一切。',
+                        oversubscribeDesc: '通过共享非同时峰值，并用更低成本的层级承接冷负载，让逻辑资源配额可以大于物理热层容量。',
+                        resourcesEyebrow: '独立资源池',
+                        resourcesTitle: '打破主机边界，但不抹去安全边界。',
+                        resourcesDesc: '每类资源都可以独立发现、租用、重新分配和回收，同时保留租户范围内的所有权。',
+                        memoryTitle: '内存',
+                        memoryDesc: '将 GPU HBM、主机 DRAM、CXL DDR 与 NVMe 作为 KV cache、embedding 和 Agent 状态的放置层级。',
+                        acceleratorsTitle: '加速器',
+                        acceleratorsDesc: '按工作负载分配 GPU、LPU、XPU 与 RPU 容量，避免空闲设备被固定在单台主机上。',
+                        storageTitle: '存储',
+                        storageDesc: '用共享 NVMe 承载 checkpoint、artifact、dataset 与 SSD-backed 冷页，而不是让每个节点都按峰值配置。',
+                        dataPathTitle: '数据路径',
+                        dataPathDesc: '将 CXL switch 路由、受限内存窗口、消息队列和 DMA descriptor 编排为托管 Fabric 服务。',
+                        tiersEyebrow: '温度感知放置',
+                        tiersTitle: '让工作集保持热，让其余容量进入共享池。',
+                        tiersDesc: 'Runtime 根据访问热度和服务目标迁移数据，而不会把所有层级假装成 HBM 延迟。',
+                        hotLabel: '热层',
+                        hotTitle: 'GPU HBM',
+                        hotDesc: '活跃 KV block 与延迟敏感 tensor。',
+                        warmLabel: '温层',
+                        warmTitle: '主机 DRAM',
+                        warmDesc: '近期上下文、runtime 状态与 metadata。',
+                        coldLabel: '冷层',
+                        coldTitle: 'CXL 内存',
+                        coldDesc: '共享 KV cache、embedding 与 Agent memory。',
+                        capacityLabel: '容量层',
+                        capacityTitle: 'NVMe',
+                        capacityDesc: 'Checkpoint、artifact、dataset 与冷页。',
+                        flowLabel: '迁移 · 预取 · 回收',
+                        controlEyebrow: '策略驱动控制面',
+                        controlTitle: '只有控制住争用，超配才成立。',
+                        fabricManagerTitle: 'Fabric Manager',
+                        fabricManagerDesc: '发现容量、分配工作负载范围的 region、编程路由并管理 lease。',
+                        rpuDmaTitle: 'RPU + DMA',
+                        rpuDmaDesc: '跟踪热度，并在 HBM、DRAM、CXL 内存与 NVMe 之间执行淘汰、预取和迁移。',
+                        qosTitle: 'QoS + 遥测',
+                        qosDesc: '执行配额与准入控制、观测争用，并维持租户隔离和故障隔离。',
+                        guardrailTitle: '这是策略，不是免费的容量。',
+                        guardrailDesc: 'Fabric Manager 的准入控制会在容量提交前执行租户配额、QoS、遥测、所有权与故障隔离。',
+                        boundary: 'NVLink/NVSwitch 保留在 GPU 域内。CXL 容量通过工作负载范围的 region 暴露，而不是形成一个全局一致性域；FPGA/RPU DMA 与 staged transfer 在层级间移动数据。'
                     },
                     products: {
                         eyebrow: 'Agentic 平台系统',
@@ -1066,8 +1310,8 @@
                 var dictionary = translations[lang] || translations.en;
                 document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
                 document.title = lang === 'zh'
-                    ? 'zett.ai - RISCV + XPU Agentic Workload 基础设施'
-                    : 'zett.ai - RISCV + XPU Agentic Workload Infrastructure';
+                    ? 'zett.ai - 池化一切，超配一切。'
+                    : 'zett.ai - Pool Everything. Oversubscribe Everything.';
 
                 document.querySelectorAll('[data-i18n]').forEach(function(element) {
                     var value = getValue(dictionary, element.getAttribute('data-i18n'));
