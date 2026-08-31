@@ -181,9 +181,9 @@ console.log(await run.json());</code></pre>
                         <p class="mt-2 text-sm leading-6 text-slate-400">Sell starter, team, and enterprise packs while keeping usage accounting in Zettai.</p>
                     </article>
                     <article class="rounded-lg border border-white/10 bg-white/5 p-5">
-                        <i data-lucide="server" class="mb-4 h-6 w-6 text-brand-200"></i>
-                        <h3 class="font-bold text-white">RISC-V backend</h3>
-                        <p class="mt-2 text-sm leading-6 text-slate-400">Deploy the control plane on Lanxin now; point the runtime executor to Sandlock as it lands.</p>
+                        <i data-lucide="bot" class="mb-4 h-6 w-6 text-brand-200"></i>
+                        <h3 class="font-bold text-white">OpenCode bridge</h3>
+                        <p class="mt-2 text-sm leading-6 text-slate-400">Proxy metered prompts into a local opencode server while Zettai keeps token issuance and billing.</p>
                     </article>
                 </div>
             </div>
@@ -242,6 +242,10 @@ console.log(await run.json());</code></pre>
                             <label class="mb-1 block text-sm font-bold text-slate-900">Quick API call</label>
                             <pre class="overflow-x-auto rounded-md bg-slate-950 p-3 text-xs leading-5 text-slate-100"><code id="curl-example">curl -H "Authorization: Bearer zt_..." https://api.zett.ai/v1/agent/run</code></pre>
                         </div>
+                        <div>
+                            <label class="mb-1 block text-sm font-bold text-slate-900">OpenCode prompt</label>
+                            <pre class="overflow-x-auto rounded-md bg-slate-950 p-3 text-xs leading-5 text-slate-100"><code id="opencode-curl-example">curl -H "Authorization: Bearer zt_..." https://api.zett.ai/v1/opencode/prompt</code></pre>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -265,6 +269,11 @@ console.log(await run.json());</code></pre>
                         <p class="font-mono text-sm text-brand-200">3. Run agents</p>
                         <h3 class="mt-2 font-bold text-white">POST /v1/agent/run</h3>
                         <p class="mt-2 text-sm leading-6 text-slate-400">Submit image, command, network profile, and timeout. Sandlock executor can be swapped in behind this endpoint.</p>
+                    </div>
+                    <div class="rounded-lg border border-white/10 bg-white/5 p-5">
+                        <p class="font-mono text-sm text-brand-200">4. Prompt opencode</p>
+                        <h3 class="mt-2 font-bold text-white">POST /v1/opencode/prompt</h3>
+                        <p class="mt-2 text-sm leading-6 text-slate-400">Send a metered prompt to the local opencode API on localhost:4096 and route model calls through its configured provider.</p>
                     </div>
                 </div>
             </div>
@@ -354,6 +363,7 @@ console.log(await run.json());</code></pre>
         const usageEl = document.getElementById('account-usage');
         const tokenEl = document.getElementById('latest-token');
         const curlEl = document.getElementById('curl-example');
+        const opencodeCurlEl = document.getElementById('opencode-curl-example');
 
         function setStatus(text, ok = false) {
             statusEl.textContent = text;
@@ -407,6 +417,7 @@ console.log(await run.json());</code></pre>
             const created = await api('/api/tokens', {method: 'POST', body: JSON.stringify({name: 'default'})});
             tokenEl.value = created.token;
             curlEl.textContent = `curl -X POST ${API_BASE}/v1/agent/run \\\n  -H "Authorization: Bearer ${created.token}" \\\n  -H "Content-Type: application/json" \\\n  -d '{"command":"python3 -c \\"print(2**32)\\"","network":"none","timeout":30}'`;
+            opencodeCurlEl.textContent = `curl -X POST ${API_BASE}/v1/opencode/prompt \\\n  -H "Authorization: Bearer ${created.token}" \\\n  -H "Content-Type: application/json" \\\n  -d '{"prompt":"Inspect this repository and summarize the app entrypoints.","model":"local-llm/Kbenkhaled/Qwen3.5-27B-NVFP4"}'`;
             await refresh();
         });
 
