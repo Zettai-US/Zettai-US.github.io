@@ -79,3 +79,46 @@ aws sns subscribe --region us-east-1 \
   executor_unavailable).
 - [ ] Fill AWS creds + product code + topic ARNs (above), restart service.
 - [ ] Complete Partner Central tax survey + bank account (blocks private offers).
+
+## ZettAgent API (LLM inference) — added 2026-09-03
+
+The product sold on the listing (prod-42bdr6miufpco, "ZettAgent API") is an
+OpenAI-compatible LLM inference API, metered per model token.
+
+Chain: `https://zettai.us/v1/chat/completions` → tokio1 zettai-agent-api
+(bearer auth via ztai_ keys + metering) → systemd unit `zettai-llm-tunnel`
+(ssh -L 127.0.0.1:8091 → lanxin2:8080 over the frp ssh channel on :6017) →
+llama-server on lanxin2 (wr5219).
+
+### lanxin2 (RISC-V 32-core, 125G RAM, no GPU — hence llama.cpp, not vLLM)
+
+- Server: `~/qwen-rvv/llm-serve-loop.sh` (nohup supervisor loop + `@reboot`
+  crontab; the ubuntu user has no sudo, so no systemd). Logs:
+  `~/qwen-rvv/llama-server.log`.
+- Build: `~/qwen-rvv/llama.cpp/build-rvv1024` (RVV-optimized). Model:
+  Qwen3.5-27B Q4_K_M, alias `qwen3.5-27b`, ctx 8192, 2 slots,
+  `--reasoning off`, `--api-key` from `~/qwen-rvv/.internal_api_key`.
+- NEVER `pkill -f` with a pattern that appears in your own ssh command line —
+  it kills your session. Use bracket tricks: `pkill -f "llama[-]server"`.
+- vLLM does not exist for riscv64; if 易为 insists on real vLLM, rent an
+  x86+GPU box and repoint `ZETTAI_LLM_UPSTREAM` — no API change.
+
+### Proxy endpoints (zettai_agent_api.py)
+
+- `POST /v1/chat/completions`, `/v1/completions`, `/v1/embeddings`,
+  `GET /v1/models` — ztai_ bearer auth; streaming (SSE) passes through;
+  usage.total_tokens × `ZETTAI_LLM_TOKEN_RATE` deducted from token_balance
+  post-hoc (may dip negative on the final request).
+- Env on tokio1 (`/opt/zettai/zettai-api.env`): `ZETTAI_LLM_UPSTREAM`
+  (http://127.0.0.1:8091), `ZETTAI_LLM_UPSTREAM_KEY`, `ZETTAI_LLM_TOKEN_RATE`,
+  `ZETTAI_LLM_TIMEOUT`.
+- nginx /v1/ location has `proxy_http_version 1.1; proxy_buffering off;`
+  (required for SSE).
+
+### Listing values (wizard)
+
+- Endpoint URL: `https://zettai.us/v1/chat/completions` (static)
+- Fulfillment URL: `https://zettai.us/aws/fulfill`; method Redirect-to-website
+- Auth method: API Keys (Bearer), self-serve create/rotate/revoke
+- Performance note: RISC-V CPU inference ≈ 0.5–1 tok/s decode on the 27B —
+  fine for review/demo, not production SLAs. Swap upstream for GPU later.

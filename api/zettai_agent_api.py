@@ -95,6 +95,14 @@ class Config:
         # Zettai run-tokens granted per entitlement unit when a contract
         # activates or renews (0 disables automatic grants).
         self.aws_entitlement_grant = env_int("ZETTAI_AWS_ENTITLEMENT_TOKENS", 0)
+        # ZettAgent LLM upstream: an OpenAI-compatible server (llama-server /
+        # vLLM). Usage is charged post-hoc at llm_token_rate balance-units per
+        # model token from the upstream usage object, so balances may dip
+        # negative on the final request.
+        self.llm_upstream = os.getenv("ZETTAI_LLM_UPSTREAM", "").rstrip("/")
+        self.llm_upstream_key = os.getenv("ZETTAI_LLM_UPSTREAM_KEY", "")
+        self.llm_token_rate = env_int("ZETTAI_LLM_TOKEN_RATE", 1)
+        self.llm_timeout = env_int("ZETTAI_LLM_TIMEOUT", 600)
         self.sandlock_bin = os.getenv("ZETTAI_SANDLOCK_BIN", "")
         self.sandbox_root = Path(os.getenv("ZETTAI_SANDBOX_ROOT", str(self.db_path.parent / "sandboxes")))
         self.sandbox_timeout = env_int("ZETTAI_SANDBOX_TIMEOUT", 30)
@@ -561,11 +569,11 @@ def run_sandlock_executor(data: dict[str, Any], run_id: str) -> dict[str, Any]:
         }
 
 
-def charge_usage(user_id: int, api_token_id: int, endpoint: str, charge: int, request_snapshot: str) -> int:
+def charge_usage(user_id: int, api_token_id: int, endpoint: str, charge: int, request_snapshot: str, allow_negative: bool = False) -> int:
     with connect() as con:
         con.execute("begin immediate")
         fresh = con.execute("select token_balance from users where id=?", (user_id,)).fetchone()
-        if fresh["token_balance"] < charge:
+        if fresh["token_balance"] < charge and not allow_negative:
             con.execute("rollback")
             raise PermissionError("insufficient token balance")
         con.execute("update users set token_balance=token_balance-? where id=?", (charge, user_id))
@@ -647,13 +655,29 @@ def aws_resolve_customer(registration_token: str) -> dict[str, Any]:
     )
 
 
+def aws_entitlement_filter(customer_reference: str) -> dict[str, list[str]]:
+    """Select the current AWS Marketplace entitlement identity field.
+
+    New SaaS integrations identify an agreement by LicenseArn (preferred) or
+    CustomerAWSAccountId. CustomerIdentifier remains supported for existing
+    integrations.
+    """
+    if customer_reference.startswith("arn:"):
+        key = "LICENSE_ARN"
+    elif customer_reference.isdigit():
+        key = "CUSTOMER_AWS_ACCOUNT_ID"
+    else:
+        key = "CUSTOMER_IDENTIFIER"
+    return {key: [customer_reference]}
+
+
 def aws_get_entitlements(customer_identifier: str, product_code: str) -> list[dict[str, Any]]:
     entitlements: list[dict[str, Any]] = []
     next_token = None
     while True:
         payload: dict[str, Any] = {
             "ProductCode": product_code,
-            "Filter": {"CUSTOMER_IDENTIFIER": [customer_identifier]},
+            "Filter": aws_entitlement_filter(customer_identifier),
         }
         if next_token:
             payload["NextToken"] = next_token
@@ -786,6 +810,9 @@ def refresh_aws_entitlements(customer_identifier: str) -> sqlite3.Row | None:
 
 class Handler(BaseHTTPRequestHandler):
     server_version = "ZettaiAgentAPI/0.1"
+    # HTTP/1.1 so streamed (chunked) LLM proxy responses are legal; every
+    # non-chunked path already sets Content-Length.
+    protocol_version = "HTTP/1.1"
 
     def log_message(self, fmt: str, *args: Any) -> None:
         if os.getenv("ZETTAI_VERBOSE", "0") == "1":
@@ -818,6 +845,7 @@ class Handler(BaseHTTPRequestHandler):
     def redirect(self, url: str, extra_headers: dict[str, str] | None = None) -> None:
         self.send_response(302)
         self.send_header("Location", url)
+        self.send_header("Content-Length", "0")
         for key, val in (extra_headers or {}).items():
             self.send_header(key, val)
         self.end_headers()
@@ -879,6 +907,8 @@ class Handler(BaseHTTPRequestHandler):
                 self.handle_google_callback(parsed)
             elif path == "/api/aws/status":
                 self.handle_aws_status()
+            elif path == "/v1/models":
+                self.handle_llm_proxy(path)
             elif path == "/aws/fulfill":
                 # Buyers who navigate here directly (not via the AWS POST
                 # redirect) just land on the portal.
@@ -908,6 +938,8 @@ class Handler(BaseHTTPRequestHandler):
                 self.handle_checkout()
             elif path == "/v1/agent/run":
                 self.handle_agent_run()
+            elif path in ("/v1/chat/completions", "/v1/completions", "/v1/embeddings"):
+                self.handle_llm_proxy(path)
             elif path == "/aws/fulfill":
                 self.handle_aws_fulfill()
             elif path == "/api/aws/link":
@@ -1084,6 +1116,96 @@ class Handler(BaseHTTPRequestHandler):
             },
         )
 
+    def handle_llm_proxy(self, path: str) -> None:
+        """ZettAgent API: authenticated, metered proxy to the LLM upstream.
+
+        Auth is a ztai_ bearer token; usage is charged after the response from
+        the upstream usage object (falls back to a per-SSE-chunk estimate,
+        then to run_token_cost). Streams SSE through with chunked encoding.
+        """
+        if not CFG.llm_upstream:
+            self.send_json(503, {"error": "LLM upstream is not configured"})
+            return
+        user, token = bearer_auth(self)
+        if self.command == "POST":
+            with connect() as con:
+                fresh = con.execute("select token_balance from users where id=?", (user["id"],)).fetchone()
+            if fresh["token_balance"] <= 0:
+                raise PermissionError("insufficient token balance; top up at " + CFG.frontend_url)
+        body = request_body(self, 4 * 1024 * 1024) if self.command == "POST" else None
+        headers = {
+            "Content-Type": self.headers.get("Content-Type") or "application/json",
+            "Accept": self.headers.get("Accept") or "*/*",
+        }
+        if CFG.llm_upstream_key:
+            headers["Authorization"] = f"Bearer {CFG.llm_upstream_key}"
+        req = urllib.request.Request(CFG.llm_upstream + path, data=body, headers=headers, method=self.command)
+        try:
+            resp = urllib.request.urlopen(req, timeout=CFG.llm_timeout)
+        except urllib.error.HTTPError as exc:
+            raw = exc.read()[:65536]
+            self.send_response(exc.code)
+            self.send_header("Content-Type", exc.headers.get("Content-Type") or "application/json")
+            self.send_header("Content-Length", str(len(raw)))
+            self.end_headers()
+            self.wfile.write(raw)
+            return
+        except (urllib.error.URLError, OSError):
+            self.send_json(502, {"error": "LLM upstream unavailable"})
+            return
+
+        collected = bytearray()
+        with resp:
+            self.send_response(resp.status)
+            self.send_header("Content-Type", resp.headers.get("Content-Type") or "application/json")
+            self.send_header("Cache-Control", "no-cache")
+            self.send_header("Transfer-Encoding", "chunked")
+            self.end_headers()
+            try:
+                while True:
+                    chunk = resp.read(16384)
+                    if not chunk:
+                        break
+                    collected += chunk
+                    self.wfile.write(f"{len(chunk):X}\r\n".encode("ascii") + chunk + b"\r\n")
+                    self.wfile.flush()
+                self.wfile.write(b"0\r\n\r\n")
+            except (BrokenPipeError, ConnectionResetError):
+                pass  # client hung up; still charge for what upstream produced
+
+        if self.command != "POST":
+            return
+        model_tokens = self._llm_usage_tokens(bytes(collected))
+        if model_tokens > 0:
+            charge = model_tokens * max(1, CFG.llm_token_rate)
+        else:
+            charge = max(1, CFG.run_token_cost)
+        snapshot = json.dumps({"path": path, "bytes_in": len(body or b""), "bytes_out": len(collected), "model_tokens": model_tokens})
+        charge_usage(user["id"], token["id"], path, charge, snapshot, allow_negative=True)
+
+    @staticmethod
+    def _llm_usage_tokens(raw: bytes) -> int:
+        """Pull usage.total_tokens out of a JSON or SSE response body."""
+        text = raw.decode("utf-8", errors="replace")
+        candidates: list[str] = []
+        if text.lstrip().startswith("{"):
+            candidates.append(text)
+        sse_events = 0
+        for line in text.splitlines():
+            if line.startswith("data: ") and line != "data: [DONE]":
+                sse_events += 1
+                candidates.append(line[6:])
+        for payload in reversed(candidates):
+            try:
+                data = json.loads(payload)
+            except json.JSONDecodeError:
+                continue
+            usage = data.get("usage") if isinstance(data, dict) else None
+            if isinstance(usage, dict) and usage.get("total_tokens"):
+                return int(usage["total_tokens"])
+        # SSE stream without a usage object: each event carries ~1 token.
+        return sse_events
+
     AWS_REG_COOKIE = "zettai_aws_reg"
 
     def handle_aws_fulfill(self) -> None:
@@ -1091,8 +1213,8 @@ class Handler(BaseHTTPRequestHandler):
 
         After a buyer subscribes, AWS POSTs a form with
         x-amzn-marketplace-token to this endpoint. We resolve it to a
-        CustomerIdentifier, stash a short-lived registration record, and send
-        the buyer to the portal to sign in and link their account.
+        stable customer reference, stash a short-lived registration record,
+        and send the buyer to the portal to sign in and link their account.
         """
         form = request_form(self)
         reg_token = form.get("x-amzn-marketplace-token", "")
@@ -1102,11 +1224,18 @@ class Handler(BaseHTTPRequestHandler):
             self.send_json(503, {"error": "AWS Marketplace credentials are not configured"})
             return
         resolved = aws_resolve_customer(reg_token)
-        customer_id = str(resolved.get("CustomerIdentifier") or "")
+        customer_id = str(
+            resolved.get("CustomerIdentifier")
+            or resolved.get("LicenseArn")
+            or resolved.get("CustomerAWSAccountId")
+            or ""
+        )
         product_code = str(resolved.get("ProductCode") or CFG.aws_product_code)
         aws_account_id = str(resolved.get("CustomerAWSAccountId") or "")
         if not customer_id:
-            raise ValueError("ResolveCustomer returned no CustomerIdentifier")
+            raise ValueError("ResolveCustomer returned no usable customer reference")
+        if CFG.aws_product_code and product_code != CFG.aws_product_code:
+            raise PermissionError("Marketplace product code mismatch")
         upsert_aws_subscription(customer_id, product_code, aws_account_id=aws_account_id)
 
         user = self.user_from_cookie()
