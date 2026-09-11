@@ -11,8 +11,11 @@ This MVP adds a same-origin Agent API preview for `Zettai.github.io`.
 - Stripe Checkout wiring point
 - GitHub and Google OAuth wiring points
 - Preview endpoint: `POST /v1/agent/run`
+- OpenCode bridge endpoint: `POST /v1/opencode/prompt`
 
 The executor now calls a real `sandlock run` CLI when `ZETTAI_SANDLOCK_BIN` points to an executable binary. If the binary is missing, `/v1/agent/run` returns `executor_unavailable` and does not charge tokens.
+
+The OpenCode bridge calls a local opencode HTTP server, defaulting to `http://127.0.0.1:4096`. OpenCode is responsible for model provider routing; in this repo `.opencode/opencode.jsonc` points the `local-llm` provider at `http://localhost:8000/v1`.
 
 ## Local Run
 
@@ -24,7 +27,22 @@ ZETTAI_PUBLIC_URL=http://127.0.0.1:8787 \
 ZETTAI_FRONTEND_URL=http://127.0.0.1:8787/agent-api/ \
 ZETTAI_DEV_LOGIN=1 \
 ZETTAI_SANDLOCK_BIN=/path/to/sandlock \
+ZETTAI_OPENCODE_BASE_URL=http://127.0.0.1:4096 \
 python3 api/zettai_agent_api.py --host 127.0.0.1 --port 8787
+```
+
+In another shell, start opencode from the workspace you want agents to edit:
+
+```bash
+cd /root/opencode
+bun run --cwd packages/opencode dev -- serve --hostname 127.0.0.1 --port 4096
+```
+
+If the opencode server is protected, set:
+
+```bash
+export ZETTAI_OPENCODE_USERNAME=opencode
+export ZETTAI_OPENCODE_PASSWORD=...
 ```
 
 Open:
@@ -57,6 +75,7 @@ Health check:
 
 ```bash
 curl http://127.0.0.1:8787/health
+curl http://127.0.0.1:8787/api/opencode/status
 ```
 
 If the Lanxin IP is not reachable from your browser, tunnel it:
@@ -144,6 +163,11 @@ curl -X POST http://127.0.0.1:8787/v1/agent/run \
   -H "Authorization: Bearer $TOKEN" \
   -H 'Content-Type: application/json' \
   -d '{"command":"python3 -c \"print(2**32)\"","network":"none","timeout":30}'
+
+curl -X POST http://127.0.0.1:8787/v1/opencode/prompt \
+  -H "Authorization: Bearer $TOKEN" \
+  -H 'Content-Type: application/json' \
+  -d '{"prompt":"Inspect this repository and summarize the app entrypoints.","model":"local-llm/Kbenkhaled/Qwen3.5-27B-NVFP4"}'
 ```
 
 ## Agent Run Request Schema
@@ -162,3 +186,18 @@ Useful fields for `POST /v1/agent/run`:
 - `fs_readable` / `fs_writable`: extra paths, in addition to the service defaults
 
 The service adds a per-run writable workdir under `ZETTAI_SANDBOX_ROOT` and passes it to Sandlock as `--workdir`.
+
+## OpenCode Prompt Request Schema
+
+Useful fields for `POST /v1/opencode/prompt`:
+
+- `prompt`: string prompt; used to create a text part
+- `parts`: OpenCode-compatible parts array; used instead of `prompt`
+- `session_id` / `sessionID`: reuse an existing opencode session
+- `model`: `provider/model` string or `{ "providerID": "...", "modelID": "..." }`
+- `agent`: opencode agent name
+- `system`, `variant`, `tools`, `format`: forwarded to opencode prompt input
+- `directory`: workspace directory routed through opencode's `directory` query parameter
+- `workspace` / `workspaceID`: optional opencode workspace route
+
+If no session ID is provided, Zettai creates an opencode session first, then sends the prompt. Upstream connection failures return `opencode_unavailable` and do not charge tokens.

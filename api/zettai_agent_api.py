@@ -118,6 +118,12 @@ class Config:
             "ZETTAI_SANDBOX_ALLOW_DEGRADED",
             ["fs-ioctl-dev", "signal-scope", "abstract-unix-socket-scope"],
         )
+        self.opencode_base_url = os.getenv("ZETTAI_OPENCODE_BASE_URL", "http://127.0.0.1:4096").rstrip("/")
+        self.opencode_username = os.getenv("ZETTAI_OPENCODE_USERNAME", "opencode")
+        self.opencode_password = os.getenv("ZETTAI_OPENCODE_PASSWORD", "")
+        self.opencode_directory = os.getenv("ZETTAI_OPENCODE_DIRECTORY", str(self.static_root))
+        self.opencode_timeout = env_int("ZETTAI_OPENCODE_TIMEOUT", 120)
+        self.opencode_token_cost = env_int("ZETTAI_OPENCODE_TOKEN_COST", self.run_token_cost)
 
     def callback_url(self, provider: str) -> str:
         return f"{self.public_url}/auth/{provider}/callback"
@@ -322,6 +328,178 @@ def http_json(url: str, data: dict[str, Any] | None = None, headers: dict[str, s
     req = urllib.request.Request(url, data=body, headers=req_headers)
     with urllib.request.urlopen(req, timeout=20) as resp:
         return json.loads(resp.read().decode("utf-8"))
+
+
+class OpenCodeUpstreamError(RuntimeError):
+    def __init__(self, status: int, payload: Any) -> None:
+        super().__init__(f"opencode returned HTTP {status}")
+        self.status = status
+        self.payload = payload
+
+
+def opencode_config_status() -> dict[str, Any]:
+    return {
+        "base_url": CFG.opencode_base_url,
+        "directory": CFG.opencode_directory,
+        "auth": bool(CFG.opencode_password),
+        "default_timeout": CFG.opencode_timeout,
+    }
+
+
+def opencode_headers() -> dict[str, str]:
+    headers = {"Accept": "application/json"}
+    if CFG.opencode_password:
+        token = base64.b64encode(f"{CFG.opencode_username}:{CFG.opencode_password}".encode("utf-8")).decode("ascii")
+        headers["Authorization"] = f"Basic {token}"
+    return headers
+
+
+def opencode_url(path: str, data: dict[str, Any] | None = None) -> str:
+    params: dict[str, str] = {}
+    data = data or {}
+    directory = str(data.get("directory") or CFG.opencode_directory or "").strip()
+    workspace = str(data.get("workspace") or data.get("workspace_id") or data.get("workspaceID") or "").strip()
+    if directory:
+        params["directory"] = directory
+    if workspace:
+        params["workspace"] = workspace
+    query = f"?{urllib.parse.urlencode(params)}" if params else ""
+    return f"{CFG.opencode_base_url}/{path.lstrip('/')}{query}"
+
+
+def parse_json_bytes(raw: bytes) -> Any:
+    if not raw:
+        return {}
+    text = raw.decode("utf-8", errors="replace")
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        return {"text": text}
+
+
+def opencode_json(
+    method: str,
+    path: str,
+    data: dict[str, Any] | None = None,
+    route_data: dict[str, Any] | None = None,
+) -> Any:
+    headers = opencode_headers()
+    body = None
+    if data is not None:
+        body = json_bytes(data)
+        headers["Content-Type"] = "application/json"
+    req = urllib.request.Request(opencode_url(path, route_data or data), data=body, headers=headers, method=method)
+    try:
+        with urllib.request.urlopen(req, timeout=max(1, CFG.opencode_timeout)) as resp:
+            return parse_json_bytes(resp.read())
+    except urllib.error.HTTPError as exc:
+        raise OpenCodeUpstreamError(exc.code, parse_json_bytes(exc.read())) from exc
+
+
+def normalize_model_ref(value: Any, id_key: str) -> tuple[dict[str, str] | None, str | None]:
+    if value is None or value == "":
+        return None, None
+    if isinstance(value, str):
+        provider, sep, model = value.partition("/")
+        if not sep or not provider or not model:
+            raise ValueError("model string must use provider/model")
+        return {"providerID": provider, id_key: model}, None
+    if not isinstance(value, dict):
+        raise ValueError("model must be a provider/model string or object")
+    provider = value.get("providerID") or value.get("provider")
+    model = value.get("modelID") or value.get("id") or value.get("model")
+    if not provider or not model:
+        raise ValueError("model object must include providerID/provider and modelID/id")
+    out = {"providerID": str(provider), id_key: str(model)}
+    return out, str(value["variant"]) if value.get("variant") else None
+
+
+def normalize_prompt_parts(data: dict[str, Any]) -> list[dict[str, Any]]:
+    parts = data.get("parts")
+    if parts is not None:
+        if not isinstance(parts, list) or not parts:
+            raise ValueError("parts must be a non-empty array")
+        for part in parts:
+            if not isinstance(part, dict) or not isinstance(part.get("type"), str):
+                raise ValueError("parts must contain objects with a type")
+        return parts
+    prompt = data.get("prompt", data.get("message"))
+    if not isinstance(prompt, str) or not prompt.strip():
+        raise ValueError("missing prompt; pass prompt as a string or parts as an array")
+    return [{"type": "text", "text": prompt}]
+
+
+def opencode_session_id(value: Any) -> str:
+    if isinstance(value, dict):
+        data = value.get("data") if isinstance(value.get("data"), dict) else value
+        session_id = data.get("id")
+        if isinstance(session_id, str) and session_id:
+            return session_id
+    raise ValueError("opencode session create response did not include an id")
+
+
+def build_opencode_session_payload(data: dict[str, Any]) -> dict[str, Any]:
+    payload: dict[str, Any] = {}
+    for key in ("title", "agent", "metadata", "permission"):
+        if key in data:
+            payload[key] = data[key]
+    model, variant = normalize_model_ref(data.get("model"), "id")
+    if model:
+        if variant:
+            model["variant"] = variant
+        payload["model"] = model
+    workspace = data.get("workspace") or data.get("workspace_id") or data.get("workspaceID")
+    if workspace:
+        payload["workspaceID"] = workspace
+    return payload
+
+
+def build_opencode_prompt_payload(data: dict[str, Any]) -> dict[str, Any]:
+    payload: dict[str, Any] = {"parts": normalize_prompt_parts(data)}
+    model, model_variant = normalize_model_ref(data.get("model"), "modelID")
+    if model:
+        payload["model"] = model
+    optional_keys = {
+        "agent": "agent",
+        "messageID": "messageID",
+        "message_id": "messageID",
+        "noReply": "noReply",
+        "no_reply": "noReply",
+        "tools": "tools",
+        "format": "format",
+        "system": "system",
+        "variant": "variant",
+    }
+    for source, target in optional_keys.items():
+        if source in data:
+            payload[target] = data[source]
+    if model_variant and "variant" not in payload:
+        payload["variant"] = model_variant
+    return payload
+
+
+def call_opencode_prompt(data: dict[str, Any]) -> dict[str, Any]:
+    session_id = str(data.get("session_id") or data.get("sessionID") or "").strip()
+    created_session = False
+    if not session_id:
+        session_id = opencode_session_id(opencode_json("POST", "/session", build_opencode_session_payload(data), data))
+        created_session = True
+    message = opencode_json(
+        "POST",
+        f"/session/{urllib.parse.quote(session_id, safe='')}/message",
+        build_opencode_prompt_payload(data),
+        data,
+    )
+    return {
+        "status": "succeeded",
+        "runtime": "opencode-api",
+        "opencode": {
+            **opencode_config_status(),
+            "session_id": session_id,
+            "created_session": created_session,
+        },
+        "message": message.get("data") if isinstance(message, dict) and "data" in message else message,
+    }
 
 
 def bearer_auth(handler: BaseHTTPRequestHandler) -> tuple[sqlite3.Row, sqlite3.Row]:
@@ -892,11 +1070,22 @@ class Handler(BaseHTTPRequestHandler):
         path = parsed.path
         try:
             if path == "/health":
-                self.send_json(200, {"ok": True, "db": str(CFG.db_path), "static_root": str(CFG.static_root), "executor": executor_status()})
+                self.send_json(
+                    200,
+                    {
+                        "ok": True,
+                        "db": str(CFG.db_path),
+                        "static_root": str(CFG.static_root),
+                        "executor": executor_status(),
+                        "opencode": opencode_config_status(),
+                    },
+                )
             elif path == "/api/me":
                 self.handle_me()
             elif path == "/api/tokens":
                 self.handle_list_tokens()
+            elif path == "/api/opencode/status":
+                self.handle_opencode_status()
             elif path == "/auth/github/start":
                 self.handle_oauth_start("github")
             elif path == "/auth/google/start":
@@ -946,6 +1135,8 @@ class Handler(BaseHTTPRequestHandler):
                 self.handle_aws_link()
             elif path.startswith("/aws/sns/"):
                 self.handle_aws_sns(path)
+            elif path == "/v1/opencode/prompt":
+                self.handle_opencode_prompt()
             else:
                 self.send_json(404, {"error": "not found"})
         except PermissionError as exc:
@@ -1382,6 +1573,72 @@ class Handler(BaseHTTPRequestHandler):
             return
 
         self.send_json(200, {"ok": True, "ignored": msg_type})
+
+    def handle_opencode_status(self) -> None:
+        status = opencode_config_status()
+        try:
+            opencode_json("GET", "/session/status")
+            self.send_json(200, {**status, "available": True})
+        except OpenCodeUpstreamError as exc:
+            self.send_json(200, {**status, "available": False, "status": exc.status, "upstream": exc.payload})
+        except (ConnectionError, TimeoutError, urllib.error.URLError) as exc:
+            self.send_json(200, {**status, "available": False, "error": str(exc)})
+
+    def handle_opencode_prompt(self) -> None:
+        data = request_json(self)
+        user, token = bearer_auth(self)
+        charge = max(1, CFG.opencode_token_cost)
+        request_snapshot = json.dumps(data, separators=(",", ":"), ensure_ascii=False)[:8192]
+        with connect() as con:
+            fresh = con.execute("select token_balance from users where id=?", (user["id"],)).fetchone()
+            if fresh["token_balance"] < charge:
+                raise PermissionError("insufficient token balance")
+        run_id = "opc_" + secrets.token_hex(8)
+        try:
+            result = call_opencode_prompt(data)
+        except OpenCodeUpstreamError as exc:
+            self.send_json(
+                502,
+                {
+                    "id": run_id,
+                    "status": "upstream_error",
+                    "runtime": "opencode-api",
+                    "error": "opencode request failed",
+                    "upstream_status": exc.status,
+                    "upstream": exc.payload,
+                    "opencode": opencode_config_status(),
+                    "tokens_charged": 0,
+                },
+            )
+            return
+        except (ConnectionError, TimeoutError, urllib.error.URLError) as exc:
+            self.send_json(
+                503,
+                {
+                    "id": run_id,
+                    "status": "opencode_unavailable",
+                    "runtime": "opencode-api",
+                    "error": str(exc),
+                    "opencode": opencode_config_status(),
+                    "tokens_charged": 0,
+                },
+            )
+            return
+        remaining = charge_usage(user["id"], token["id"], "/v1/opencode/prompt", charge, request_snapshot)
+        self.send_json(
+            200,
+            {
+                "id": run_id,
+                "tokens_charged": charge,
+                "token_balance": remaining,
+                **result,
+                "request": {
+                    "session_id": data.get("session_id", data.get("sessionID", "")),
+                    "agent": data.get("agent", ""),
+                    "model": data.get("model", ""),
+                },
+            },
+        )
 
     def handle_oauth_start(self, provider: str) -> None:
         if provider == "github":
