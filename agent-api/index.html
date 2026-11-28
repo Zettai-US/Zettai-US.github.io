@@ -12,87 +12,73 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Merriweather:ital,wght@0,700;0,900&display=swap" rel="stylesheet">
     <script src="../assets/vendor/lucide.min.js"></script>
     <link rel="stylesheet" href="../assets/experience.css">
+    <link rel="stylesheet" href="../assets/design-system.css">
 </head>
-<body class="bg-slate-950 text-white font-sans antialiased selection:bg-brand-100 selection:text-brand-900">
-    <div class="fixed inset-0 -z-10">
-        <div class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff10_1px,transparent_1px),linear-gradient(to_bottom,#ffffff10_1px,transparent_1px)] bg-[size:44px_44px]"></div>
-        <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_12%,rgba(20,184,166,.24),transparent_34%),radial-gradient(circle_at_80%_18%,rgba(99,102,241,.20),transparent_30%),linear-gradient(180deg,#020617_0%,#0f172a_55%,#020617_100%)]"></div>
-    </div>
-
-    <nav class="fixed top-0 z-50 w-full border-b border-white/10 bg-slate-950/72 backdrop-blur-xl">
-        <div class="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-            <a href="../" class="flex items-center gap-3" aria-label="zett.ai home">
-                <span class="flex h-9 w-9 items-center justify-center rounded-md bg-brand-500 text-slate-950">
-                    <i data-lucide="terminal-square" class="h-5 w-5"></i>
-                </span>
-                <span class="font-mono text-xl font-bold tracking-tight text-white">zett.ai</span>
-            </a>
-            <div class="hidden items-center gap-4 text-sm font-medium md:flex lg:gap-7">
-                <a href="../#products" class="text-slate-300 transition-colors hover:text-white" data-i18n="nav.platform">Platform</a>
-                <a href="./" class="text-brand-200" data-i18n="nav.agentApi">Agent API</a>
-                <a href="../lease/" class="text-slate-300 transition-colors hover:text-white" data-i18n="nav.lease">Leasing</a>
-                <a href="../portal/" class="text-slate-300 transition-colors hover:text-white" data-i18n="nav.portal">Portal</a>
-                <a href="https://shop.zettai.us/" class="text-slate-300 transition-colors hover:text-white" data-i18n="nav.shop">Shop</a>
-            </div>
-            <div class="flex items-center gap-3">
-                <button type="button" class="lang-toggle rounded-md border border-white/10 px-3 py-2 text-sm font-medium text-slate-200 transition-colors hover:border-brand-400/40 hover:text-brand-200" aria-label="Switch language">中文</button>
-                <a href="#console" class="inline-flex items-center gap-2 rounded-md bg-white px-4 py-2 text-sm font-semibold text-slate-950 transition-colors hover:bg-brand-100">
-                    <i data-lucide="key-round" class="h-4 w-4"></i>
-                    <span class="hidden sm:inline" data-i18n="nav.getToken">Get API token</span>
-                </a>
-            </div>
-        </div>
+<body class="site-refresh page-api bg-slate-50 text-slate-900 font-sans antialiased selection:bg-brand-100 selection:text-brand-900">
+<a class="skip-link" href="#main-content">Skip to content / 跳转到内容</a>
+    <nav class="site-nav" aria-label="Main navigation / 主导航">
+      <div class="site-nav-inner">
+        <a href="../" class="site-brand" aria-label="zett.ai home"><svg class="site-brand-mark" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect x="1" y="1" width="34" height="34" rx="9" fill="currentColor"/><path d="M10 11H25L11 25H26M11 18H25" stroke="#f8f9f5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>zett<span class="brand-dot">.</span>ai</span></a>
+        <div class="site-nav-menu" id="site-menu"><a data-copy-en="Leasing" data-copy-zh="租赁" href="../lease/">Leasing</a>
+<a data-copy-en="Forum" data-copy-zh="论坛" href="../forum/">Forum</a>
+<a data-copy-en="Agent API" data-copy-zh="智能体 API" href="../agent-api/" aria-current="page">Agent API</a>
+<a data-copy-en="Investor Portal" data-copy-zh="投资人门户" href="../portal/">Investor Portal</a>
+<a data-copy-en="Pricing" data-copy-zh="定价" href="https://workspace.zettai.us/pricing/">Pricing</a>
+<a data-copy-en="Shop" data-copy-zh="商店" href="https://shop.zettai.us/">Shop</a></div>
+        <div class="site-nav-actions"><button type="button" class="lang-toggle site-language" aria-label="切换到中文">中文</button><button type="button" id="site-menu-toggle" class="site-menu-toggle" aria-controls="site-menu" aria-expanded="false" aria-label="Open menu / 打开菜单"><span></span><span></span></button></div>
+      </div>
     </nav>
 
     <header class="pt-32 pb-16 lg:pt-40">
         <div class="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:px-8">
             <section>
-                <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-brand-400/30 bg-brand-500/10 px-3 py-1 text-xs font-mono font-bold uppercase tracking-wide text-brand-100">
+                <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-brand-400/30 bg-brand-500/10 px-3 py-1 text-xs font-mono font-bold uppercase tracking-wide text-brand-700">
                     <span data-i18n="hero.preview">Public preview</span>
                     <span class="text-white/30">|</span>
                     <span data-i18n="hero.runtime">Sandlock on RISC-V</span>
                 </div>
-                <h1 class="max-w-4xl text-4xl font-serif font-black tracking-tight text-white sm:text-6xl" data-i18n="hero.title">
-                    Agent API tokens for secure RISC-V sandboxes.
-                </h1>
-                <p class="mt-5 max-w-2xl text-lg leading-8 text-slate-300" data-i18n="hero.description">
+                <h1 data-copy-en="Give your agents
+room to run." data-copy-zh="给智能体，
+自由运行的空间。" class="page-headline">Give your agents
+room to run.</h1>
+                <p class="mt-5 max-w-2xl text-lg leading-8 text-slate-600" data-i18n="hero.description">
                     Start isolated Linux sessions for coding agents, browser tasks, repo automation, and tool execution. Meter every run, sell prepaid token packs, and keep customer credentials outside the sandbox.
                 </p>
                 <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-                    <a href="#console" class="inline-flex items-center justify-center gap-2 rounded-md bg-brand-400 px-5 py-3 text-sm font-bold text-slate-950 transition-colors hover:bg-brand-300">
+                    <a href="#docs" class="inline-flex items-center justify-center gap-2 rounded-md bg-brand-700 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-800">
                         <i data-lucide="rocket" class="h-4 w-4"></i>
-                        <span data-i18n="hero.launch">Launch console</span>
+                        <span data-i18n="hero.launch">Explore the API</span>
                     </a>
-                    <a href="#docs" class="inline-flex items-center justify-center gap-2 rounded-md border border-white/15 bg-white/5 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-white/10">
+                    <a href="https://github.com/Zettai-US/Zettai-US.github.io/blob/main/docs/agent-api-mvp.md" class="inline-flex items-center justify-center gap-2 rounded-md border border-slate-200 bg-white px-5 py-3 text-sm font-bold text-slate-900 transition-colors hover:bg-white/10">
                         <i data-lucide="book-open" class="h-4 w-4"></i>
                         <span data-i18n="hero.quickstart">API quickstart</span>
                     </a>
                 </div>
                 <div class="mt-8 grid max-w-2xl gap-3 sm:grid-cols-3">
-                    <div class="rounded-lg border border-white/10 bg-white/5 p-4">
-                        <p class="font-mono text-2xl font-bold text-brand-200">RISC-V</p>
-                        <p class="mt-1 text-sm text-slate-400" data-i18n="hero.statRiscv">native isolation and control plane</p>
+                    <div class="rounded-lg border border-slate-200 bg-white p-4">
+                        <p class="font-mono text-2xl font-bold text-brand-700">RISC-V</p>
+                        <p class="mt-1 text-sm text-slate-600" data-i18n="hero.statRiscv">native isolation and control plane</p>
                     </div>
-                    <div class="rounded-lg border border-white/10 bg-white/5 p-4">
-                        <p class="font-mono text-2xl font-bold text-brand-200" data-i18n="hero.tokens">tokens</p>
-                        <p class="mt-1 text-sm text-slate-400" data-i18n="hero.statTokens">Stripe packs and API metering</p>
+                    <div class="rounded-lg border border-slate-200 bg-white p-4">
+                        <p class="font-mono text-2xl font-bold text-brand-700" data-i18n="hero.tokens">tokens</p>
+                        <p class="mt-1 text-sm text-slate-600" data-i18n="hero.statTokens">Stripe packs and API metering</p>
                     </div>
-                    <div class="rounded-lg border border-white/10 bg-white/5 p-4">
-                        <p class="font-mono text-2xl font-bold text-brand-200" data-i18n="hero.agents">agents</p>
-                        <p class="mt-1 text-sm text-slate-400" data-i18n="hero.statAgents">run commands, expose ports, resume</p>
+                    <div class="rounded-lg border border-slate-200 bg-white p-4">
+                        <p class="font-mono text-2xl font-bold text-brand-700" data-i18n="hero.agents">agents</p>
+                        <p class="mt-1 text-sm text-slate-600" data-i18n="hero.statAgents">run commands, expose ports, resume</p>
                     </div>
                 </div>
             </section>
 
-            <section class="rounded-lg border border-white/10 bg-slate-900/80 p-5 shadow-2xl shadow-black/40">
+            <section class="code-terminal">
                 <div class="mb-4 flex items-center justify-between">
                     <div>
-                        <p class="font-mono text-xs font-bold uppercase tracking-wide text-brand-200">TypeScript</p>
-                        <h2 class="text-xl font-bold text-white" data-i18n="example.title">Create an agent session</h2>
+                        <p class="font-mono text-xs font-bold uppercase tracking-wide text-brand-700">TypeScript</p>
+                        <h2 class="text-xl font-bold text-slate-900" data-i18n="example.title">Create an agent session</h2>
                     </div>
-                    <span class="rounded-md border border-white/10 bg-white/5 px-2 py-1 font-mono text-xs text-slate-300">v1</span>
+                    <span class="rounded-md border border-slate-200 bg-white px-2 py-1 font-mono text-xs text-slate-600">v1</span>
                 </div>
-                <pre class="overflow-x-auto rounded-md bg-slate-950 p-4 text-sm leading-6 text-slate-200"><code>const run = await fetch("https://api.zett.ai/v1/agent/run", {
+                <div class="code-toolbar"><span>agent-session.ts</span><button type="button" class="copy-code" data-copy-target="agent-example"><span data-copy-en="Copy code" data-copy-zh="复制代码" >Copy code</span></button></div><pre id="agent-example" class="overflow-x-auto rounded-md bg-slate-50 p-4 text-sm leading-6 text-slate-700"><code>const run = await fetch("https://api.zett.ai/v1/agent/run", {
   method: "POST",
   headers: {
     "Authorization": `Bearer ${ZETTAI_API_TOKEN}`,
@@ -107,154 +93,91 @@
 
 console.log(await run.json());</code></pre>
                 <div class="mt-4 grid gap-3 sm:grid-cols-2">
-                    <div class="rounded-md border border-white/10 bg-white/5 p-3">
-                        <p class="text-sm font-semibold text-white" data-i18n="example.proxyTitle">Credential proxy</p>
-                        <p class="mt-1 text-xs leading-5 text-slate-400" data-i18n="example.proxyDescription">Provider keys are injected at the network boundary, not inside the guest process.</p>
+                    <div class="rounded-md border border-slate-200 bg-white p-3">
+                        <p class="text-sm font-semibold text-slate-900" data-i18n="example.proxyTitle">Credential proxy</p>
+                        <p class="mt-1 text-xs leading-5 text-slate-600" data-i18n="example.proxyDescription">Provider keys are injected at the network boundary, not inside the guest process.</p>
                     </div>
-                    <div class="rounded-md border border-white/10 bg-white/5 p-3">
-                        <p class="text-sm font-semibold text-white" data-i18n="example.meterTitle">Metered by token</p>
-                        <p class="mt-1 text-xs leading-5 text-slate-400" data-i18n="example.meterDescription">Every run records CPU seconds, egress policy, and token usage for Stripe-backed billing.</p>
+                    <div class="rounded-md border border-slate-200 bg-white p-3">
+                        <p class="text-sm font-semibold text-slate-900" data-i18n="example.meterTitle">Metered by token</p>
+                        <p class="mt-1 text-xs leading-5 text-slate-600" data-i18n="example.meterDescription">Every run records CPU seconds, egress policy, and token usage for Stripe-backed billing.</p>
                     </div>
                 </div>
             </section>
         </div>
     </header>
 
-    <main>
-        <section class="border-y border-white/10 bg-white/[0.03] py-14">
+    <main id="main-content">
+        <section class="border-y border-slate-200 bg-brand-50 py-14">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div class="mb-8 max-w-3xl">
-                    <p class="font-mono text-sm font-bold uppercase tracking-wide text-brand-200" data-i18n="runtime.eyebrow">Runtime primitives</p>
-                    <h2 class="mt-2 text-3xl font-serif font-bold text-white" data-i18n="runtime.title">Everything an agent API needs.</h2>
+                    <p class="font-mono text-sm font-bold uppercase tracking-wide text-brand-700" data-i18n="runtime.eyebrow">Runtime primitives</p>
+                    <h2 class="mt-2 text-3xl font-serif font-bold text-slate-900" data-i18n="runtime.title">Everything an agent API needs.</h2>
                 </div>
                 <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                    <article class="rounded-lg border border-white/10 bg-white/5 p-5">
-                        <i data-lucide="shield" class="mb-4 h-6 w-6 text-brand-200"></i>
-                        <h3 class="font-bold text-white" data-i18n="runtime.isolation.title">Sandlock isolation</h3>
-                        <p class="mt-2 text-sm leading-6 text-slate-400" data-i18n="runtime.isolation.description">Run untrusted agent work in locked Linux sessions with host-side policy and audit trails.</p>
+                    <article class="rounded-lg border border-slate-200 bg-white p-5">
+                        <i data-lucide="shield" class="mb-4 h-6 w-6 text-brand-700"></i>
+                        <h3 class="font-bold text-slate-900" data-i18n="runtime.isolation.title">Sandlock isolation</h3>
+                        <p class="mt-2 text-sm leading-6 text-slate-600" data-i18n="runtime.isolation.description">Run untrusted agent work in locked Linux sessions with host-side policy and audit trails.</p>
                     </article>
-                    <article class="rounded-lg border border-white/10 bg-white/5 p-5">
-                        <i data-lucide="network" class="mb-4 h-6 w-6 text-brand-200"></i>
-                        <h3 class="font-bold text-white" data-i18n="runtime.egress.title">Egress profiles</h3>
-                        <p class="mt-2 text-sm leading-6 text-slate-400" data-i18n="runtime.egress.description">Choose locked-down, OpenAI, coding-agent, data-science, or custom allow-list network profiles.</p>
+                    <article class="rounded-lg border border-slate-200 bg-white p-5">
+                        <i data-lucide="network" class="mb-4 h-6 w-6 text-brand-700"></i>
+                        <h3 class="font-bold text-slate-900" data-i18n="runtime.egress.title">Egress profiles</h3>
+                        <p class="mt-2 text-sm leading-6 text-slate-600" data-i18n="runtime.egress.description">Choose locked-down, OpenAI, coding-agent, data-science, or custom allow-list network profiles.</p>
                     </article>
-                    <article class="rounded-lg border border-white/10 bg-white/5 p-5">
-                        <i data-lucide="container" class="mb-4 h-6 w-6 text-brand-200"></i>
-                        <h3 class="font-bold text-white" data-i18n="runtime.image.title">Any OCI image</h3>
-                        <p class="mt-2 text-sm leading-6 text-slate-400" data-i18n="runtime.image.description">Launch from pinned Docker images and cache hot bases for low-latency agent startup.</p>
+                    <article class="rounded-lg border border-slate-200 bg-white p-5">
+                        <i data-lucide="container" class="mb-4 h-6 w-6 text-brand-700"></i>
+                        <h3 class="font-bold text-slate-900" data-i18n="runtime.image.title">Any OCI image</h3>
+                        <p class="mt-2 text-sm leading-6 text-slate-600" data-i18n="runtime.image.description">Launch from pinned Docker images and cache hot bases for low-latency agent startup.</p>
                     </article>
-                    <article class="rounded-lg border border-white/10 bg-white/5 p-5">
-                        <i data-lucide="key" class="mb-4 h-6 w-6 text-brand-200"></i>
-                        <h3 class="font-bold text-white" data-i18n="runtime.apiTokens.title">Customer API tokens</h3>
-                        <p class="mt-2 text-sm leading-6 text-slate-400" data-i18n="runtime.apiTokens.description">Issue revocable tokens per user, project, or customer, with metering tied to each request.</p>
+                    <article class="rounded-lg border border-slate-200 bg-white p-5">
+                        <i data-lucide="key" class="mb-4 h-6 w-6 text-brand-700"></i>
+                        <h3 class="font-bold text-slate-900" data-i18n="runtime.apiTokens.title">Customer API tokens</h3>
+                        <p class="mt-2 text-sm leading-6 text-slate-600" data-i18n="runtime.apiTokens.description">Issue revocable tokens per user, project, or customer, with metering tied to each request.</p>
                     </article>
-                    <article class="rounded-lg border border-white/10 bg-white/5 p-5">
-                        <i data-lucide="credit-card" class="mb-4 h-6 w-6 text-brand-200"></i>
-                        <h3 class="font-bold text-white" data-i18n="runtime.packs.title">Stripe token packs</h3>
-                        <p class="mt-2 text-sm leading-6 text-slate-400" data-i18n="runtime.packs.description">Sell starter, team, and enterprise packs while keeping usage accounting in Zettai.</p>
+                    <article class="rounded-lg border border-slate-200 bg-white p-5">
+                        <i data-lucide="credit-card" class="mb-4 h-6 w-6 text-brand-700"></i>
+                        <h3 class="font-bold text-slate-900" data-i18n="runtime.packs.title">Stripe token packs</h3>
+                        <p class="mt-2 text-sm leading-6 text-slate-600" data-i18n="runtime.packs.description">Sell starter, team, and enterprise packs while keeping usage accounting in Zettai.</p>
                     </article>
-                    <article class="rounded-lg border border-white/10 bg-white/5 p-5">
-                        <i data-lucide="bot" class="mb-4 h-6 w-6 text-brand-200"></i>
-                        <h3 class="font-bold text-white" data-i18n="runtime.opencode.title">OpenCode bridge</h3>
-                        <p class="mt-2 text-sm leading-6 text-slate-400" data-i18n="runtime.opencode.description">Proxy metered prompts into a local opencode server while Zettai keeps token issuance and billing.</p>
+                    <article class="rounded-lg border border-slate-200 bg-white p-5">
+                        <i data-lucide="bot" class="mb-4 h-6 w-6 text-brand-700"></i>
+                        <h3 class="font-bold text-slate-900" data-i18n="runtime.opencode.title">OpenCode bridge</h3>
+                        <p class="mt-2 text-sm leading-6 text-slate-600" data-i18n="runtime.opencode.description">Proxy metered prompts into a local opencode server while Zettai keeps token issuance and billing.</p>
                     </article>
                 </div>
             </div>
         </section>
 
-        <section id="console" class="py-16">
-            <div class="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-[.9fr_1.1fr] lg:px-8">
-                <div>
-                    <p class="font-mono text-sm font-bold uppercase tracking-wide text-brand-200" data-i18n="console.eyebrow">MVP console</p>
-                    <h2 class="mt-2 text-3xl font-serif font-bold text-white" data-i18n="console.title">Login, buy tokens, create keys.</h2>
-                    <p class="mt-3 text-sm leading-6 text-slate-400" data-i18n="console.description">
-                        The backend supports GitHub and Google OAuth when credentials are configured. During bring-up, dev login lets us test token issuance and Stripe wiring on Lanxin.
-                    </p>
-                </div>
-                <div class="rounded-lg border border-white/10 bg-white p-5 text-slate-900 shadow-2xl">
-                    <div class="mb-4 flex flex-wrap items-center gap-3">
-                        <button id="github-login" class="inline-flex items-center gap-2 rounded-md bg-slate-950 px-4 py-2 text-sm font-bold text-white">
-                            <i data-lucide="github" class="h-4 w-4"></i>
-                            GitHub
-                        </button>
-                        <button id="google-login" class="inline-flex items-center gap-2 rounded-md border border-slate-200 px-4 py-2 text-sm font-bold text-slate-700">
-                            <i data-lucide="chrome" class="h-4 w-4"></i>
-                            Google
-                        </button>
-                        <button id="dev-login" class="inline-flex items-center gap-2 rounded-md border border-brand-200 bg-brand-50 px-4 py-2 text-sm font-bold text-brand-800">
-                            <i data-lucide="flask-conical" class="h-4 w-4"></i>
-                            <span data-i18n="console.devLogin">Dev login</span>
-                        </button>
-                    </div>
-                    <div id="console-status" role="status" class="rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-600" data-i18n="console.status.checking">Checking backend...</div>
-                    <p class="backend-note"><a href="https://workspace.zettai.us/" data-copy-en="Open hosted workspace ↗" data-copy-zh="打开托管工作台 ↗">Open hosted workspace ↗</a> · <a href="https://github.com/Zettai-US/Zettai-US.github.io/blob/main/docs/agent-api-mvp.md" data-copy-en="API setup guide ↗" data-copy-zh="API 部署指南 ↗">API setup guide ↗</a></p>
-                    <div id="account-panel" class="mt-5 hidden space-y-4">
-                        <div class="grid gap-3 sm:grid-cols-3">
-                            <div class="rounded-md border border-slate-200 p-3">
-                                <p class="text-xs font-semibold uppercase text-slate-500" data-i18n="console.user">User</p>
-                                <p id="account-user" class="mt-1 font-mono text-sm text-slate-900">-</p>
-                            </div>
-                            <div class="rounded-md border border-slate-200 p-3">
-                                <p class="text-xs font-semibold uppercase text-slate-500" data-i18n="console.balance">Balance</p>
-                                <p id="account-balance" class="mt-1 font-mono text-sm text-slate-900">-</p>
-                            </div>
-                            <div class="rounded-md border border-slate-200 p-3">
-                                <p class="text-xs font-semibold uppercase text-slate-500" data-i18n="console.usage">Usage</p>
-                                <p id="account-usage" class="mt-1 font-mono text-sm text-slate-900">-</p>
-                            </div>
-                        </div>
-                        <div class="flex flex-wrap gap-3">
-                            <button id="checkout-starter" class="rounded-md bg-slate-950 px-4 py-2 text-sm font-bold text-white" data-i18n="console.buy">Buy starter pack</button>
-                            <button id="create-token" class="rounded-md border border-slate-200 px-4 py-2 text-sm font-bold text-slate-700" data-i18n="console.createToken">Create API token</button>
-                            <button id="refresh-account" class="rounded-md border border-slate-200 px-4 py-2 text-sm font-bold text-slate-700" data-i18n="console.refresh">Refresh</button>
-                        </div>
-                        <div>
-                            <label class="mb-1 block text-sm font-bold text-slate-900" data-i18n="console.latestToken">Latest API token</label>
-                            <textarea id="latest-token" readonly rows="2" class="w-full rounded-md border border-slate-200 bg-slate-50 p-3 font-mono text-xs text-slate-700" placeholder="Create a token to reveal it once." data-i18n-placeholder="console.tokenPlaceholder"></textarea>
-                        </div>
-                        <div>
-                            <label class="mb-1 block text-sm font-bold text-slate-900" data-i18n="console.quickCall">Quick API call</label>
-                            <pre class="overflow-x-auto rounded-md bg-slate-950 p-3 text-xs leading-5 text-slate-100"><code id="curl-example">curl -H "Authorization: Bearer zt_..." https://api.zett.ai/v1/agent/run</code></pre>
-                        </div>
-                        <div>
-                            <label class="mb-1 block text-sm font-bold text-slate-900" data-i18n="console.opencodePrompt">OpenCode prompt</label>
-                            <pre class="overflow-x-auto rounded-md bg-slate-950 p-3 text-xs leading-5 text-slate-100"><code id="opencode-curl-example">curl -H "Authorization: Bearer zt_..." https://api.zett.ai/v1/opencode/prompt</code></pre>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="docs" class="border-t border-white/10 py-16">
+<section id="docs" class="border-t border-slate-200 py-16">
             <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                <p class="font-mono text-sm font-bold uppercase tracking-wide text-brand-200" data-i18n="docs.title">Quickstart</p>
+                <p class="font-mono text-sm font-bold uppercase tracking-wide text-brand-700" data-i18n="docs.title">Quickstart</p>
                 <div class="mt-5 grid gap-5 lg:grid-cols-3">
-                    <div class="rounded-lg border border-white/10 bg-white/5 p-5">
-                        <p class="font-mono text-sm text-brand-200" data-i18n="docs.buy.step">1. Buy tokens</p>
-                        <h3 class="mt-2 font-bold text-white" data-i18n="docs.buy.title">Stripe checkout</h3>
-                        <p class="mt-2 text-sm leading-6 text-slate-400" data-i18n="docs.buy.description">Start with prepaid credits. Metering stays in Zettai so plans can evolve quickly.</p>
+                    <div class="rounded-lg border border-slate-200 bg-white p-5">
+                        <p class="font-mono text-sm text-brand-700" data-i18n="docs.buy.step">1. Buy tokens</p>
+                        <h3 class="mt-2 font-bold text-slate-900" data-i18n="docs.buy.title">Stripe checkout</h3>
+                        <p class="mt-2 text-sm leading-6 text-slate-600" data-i18n="docs.buy.description">Start with prepaid credits. Metering stays in Zettai so plans can evolve quickly.</p>
                     </div>
-                    <div class="rounded-lg border border-white/10 bg-white/5 p-5">
-                        <p class="font-mono text-sm text-brand-200" data-i18n="docs.key.step">2. Create key</p>
-                        <h3 class="mt-2 font-bold text-white" data-i18n="docs.key.title">Project API token</h3>
-                        <p class="mt-2 text-sm leading-6 text-slate-400" data-i18n="docs.key.description">Generate a scoped token for agent runs. Store only the hash server-side.</p>
+                    <div class="rounded-lg border border-slate-200 bg-white p-5">
+                        <p class="font-mono text-sm text-brand-700" data-i18n="docs.key.step">2. Create key</p>
+                        <h3 class="mt-2 font-bold text-slate-900" data-i18n="docs.key.title">Project API token</h3>
+                        <p class="mt-2 text-sm leading-6 text-slate-600" data-i18n="docs.key.description">Generate a scoped token for agent runs. Store only the hash server-side.</p>
                     </div>
-                    <div class="rounded-lg border border-white/10 bg-white/5 p-5">
-                        <p class="font-mono text-sm text-brand-200" data-i18n="docs.run.step">3. Run agents</p>
-                        <h3 class="mt-2 font-bold text-white">POST /v1/agent/run</h3>
-                        <p class="mt-2 text-sm leading-6 text-slate-400" data-i18n="docs.run.description">Submit image, command, network profile, and timeout. Sandlock executor can be swapped in behind this endpoint.</p>
+                    <div class="rounded-lg border border-slate-200 bg-white p-5">
+                        <p class="font-mono text-sm text-brand-700" data-i18n="docs.run.step">3. Run agents</p>
+                        <h3 class="mt-2 font-bold text-slate-900">POST /v1/agent/run</h3>
+                        <p class="mt-2 text-sm leading-6 text-slate-600" data-i18n="docs.run.description">Submit image, command, network profile, and timeout. Sandlock executor can be swapped in behind this endpoint.</p>
                     </div>
-                    <div class="rounded-lg border border-white/10 bg-white/5 p-5">
-                        <p class="font-mono text-sm text-brand-200" data-i18n="docs.opencode.step">4. Prompt opencode</p>
-                        <h3 class="mt-2 font-bold text-white">POST /v1/opencode/prompt</h3>
-                        <p class="mt-2 text-sm leading-6 text-slate-400" data-i18n="docs.opencode.description">Send a metered prompt to the local opencode API on localhost:4096 and route model calls through its configured provider.</p>
+                    <div class="rounded-lg border border-slate-200 bg-white p-5">
+                        <p class="font-mono text-sm text-brand-700" data-i18n="docs.opencode.step">4. Prompt opencode</p>
+                        <h3 class="mt-2 font-bold text-slate-900">POST /v1/opencode/prompt</h3>
+                        <p class="mt-2 text-sm leading-6 text-slate-600" data-i18n="docs.opencode.description">Send a metered prompt to the local opencode API on localhost:4096 and route model calls through its configured provider.</p>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer class="border-t border-white/10 py-8">
+    <footer class="border-t border-slate-200 py-8">
         <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
             <p data-i18n="footer.copyright">© 2026 Zettai. Agent runtime infrastructure.</p>
             <p class="font-mono" data-i18n="footer.tagline">API preview · RISC-V Sandlock · Stripe metering</p>
@@ -271,14 +194,13 @@ console.log(await run.json());</code></pre>
                         lease: 'Leasing',
                         portal: 'Portal',
                         shop: 'Shop',
-                        getToken: 'Get API token'
                     },
                     hero: {
                         preview: 'Public preview',
                         runtime: 'Sandlock on RISC-V',
                         title: 'Agent API tokens for secure RISC-V sandboxes.',
                         description: 'Start isolated Linux sessions for coding agents, browser tasks, repo automation, and tool execution. Meter every run, sell prepaid token packs, and keep customer credentials outside the sandbox.',
-                        launch: 'Launch console',
+                        launch: 'Explore the API',
                         quickstart: 'API quickstart',
                         statRiscv: 'native isolation and control plane',
                         tokens: 'tokens',
@@ -321,31 +243,6 @@ console.log(await run.json());</code></pre>
                             description: 'Proxy metered prompts into a local opencode server while Zettai keeps token issuance and billing.'
                         }
                     },
-                    console: {
-                        eyebrow: 'MVP console',
-                        title: 'Login, buy tokens, create keys.',
-                        description: 'The backend supports GitHub and Google OAuth when credentials are configured. During bring-up, dev login lets us test token issuance and Stripe wiring on Lanxin.',
-                        devLogin: 'Dev login',
-                        user: 'User',
-                        balance: 'Balance',
-                        usage: 'Usage',
-                        buy: 'Buy starter pack',
-                        createToken: 'Create API token',
-                        refresh: 'Refresh',
-                        latestToken: 'Latest API token',
-                        tokenPlaceholder: 'Create a token to reveal it once.',
-                        quickCall: 'Quick API call',
-                        opencodePrompt: 'OpenCode prompt',
-                        status: {
-                            checking: 'Checking backend...',
-                            offline: 'The Agent API is not connected on this website. Read the setup guide or open the hosted workspace below.',
-                            loggedIn: 'Logged in. You can create API tokens and test checkout.',
-                            loggedOut: 'Not logged in. Backend: {backend}. {error}',
-                            checkoutCreated: 'Checkout created in test mode.'
-                        },
-                        tokenCount: '{count} tokens',
-                        usedCount: '{count} used'
-                    },
                     docs: {
                         title: 'Quickstart',
                         buy: {
@@ -379,14 +276,13 @@ console.log(await run.json());</code></pre>
                         lease: '租赁',
                         portal: '投资人门户',
                         shop: '商店',
-                        getToken: '获取 API Token'
                     },
                     hero: {
                         preview: '公开预览',
                         runtime: '运行于 RISC-V 的 Sandlock',
                         title: '面向安全 RISC-V 沙箱的智能体 API Token。',
                         description: '为编程智能体、浏览器任务、仓库自动化和工具执行启动隔离的 Linux 会话。按次计量运行，销售预付 Token 包，并将客户凭据保留在沙箱之外。',
-                        launch: '打开控制台',
+                        launch: '查看 API 文档',
                         quickstart: 'API 快速入门',
                         statRiscv: '原生隔离与控制平面',
                         tokens: 'Token',
@@ -428,31 +324,6 @@ console.log(await run.json());</code></pre>
                             title: 'OpenCode 桥接',
                             description: '将计量后的提示转发到本地 OpenCode 服务，同时由 Zettai 管理 Token 签发与计费。'
                         }
-                    },
-                    console: {
-                        eyebrow: 'MVP 控制台',
-                        title: '登录、购买 Token、创建密钥。',
-                        description: '配置凭据后，后端支持 GitHub 和 Google OAuth。在部署调试期间，可使用开发登录测试 Token 签发和 Stripe 接线。',
-                        devLogin: '开发登录',
-                        user: '用户',
-                        balance: '余额',
-                        usage: '用量',
-                        buy: '购买入门套餐',
-                        createToken: '创建 API Token',
-                        refresh: '刷新',
-                        latestToken: '最新 API Token',
-                        tokenPlaceholder: '创建 Token 后仅显示一次。',
-                        quickCall: '快速 API 调用',
-                        opencodePrompt: 'OpenCode 提示',
-                        status: {
-                            checking: '正在检查后端…',
-                            offline: '此网站尚未连接 Agent API。请阅读部署指南，或打开下方的托管工作台。',
-                            loggedIn: '已登录。你现在可以创建 API Token 并测试结账流程。',
-                            loggedOut: '尚未登录。后端：{backend}。{error}',
-                            checkoutCreated: '已在测试模式下创建结账会话。'
-                        },
-                        tokenCount: '{count} 个 Token',
-                        usedCount: '已使用 {count}'
                     },
                     docs: {
                         title: '快速入门',
@@ -544,118 +415,7 @@ console.log(await run.json());</code></pre>
         })();
     </script>
 
-    <script>
-        let savedApiBase; try { savedApiBase = localStorage.getItem('zettai_api_base'); } catch (_) {}
-        const API_BASE = (window.ZETTAI_API_BASE || savedApiBase || window.location.origin).replace(/\/$/, '');
-        const statusEl = document.getElementById('console-status');
-        const panelEl = document.getElementById('account-panel');
-        const userEl = document.getElementById('account-user');
-        const balanceEl = document.getElementById('account-balance');
-        const usageEl = document.getElementById('account-usage');
-        const tokenEl = document.getElementById('latest-token');
-        const curlEl = document.getElementById('curl-example');
-        const opencodeCurlEl = document.getElementById('opencode-curl-example');
-        const t = (key, variables = {}) => window.zettaiI18n.t(key, variables);
-        let statusState = {key: 'console.status.checking', variables: {}, ok: false};
-        let accountState = null;
-
-        function renderStatus() {
-            statusEl.textContent = statusState.raw || t(statusState.key, statusState.variables);
-            const ok = statusState.ok;
-            statusEl.className = ok
-                ? 'rounded-md border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800'
-                : 'rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-sm text-slate-600';
-        }
-
-        function setStatus(key, variables = {}, ok = false) {
-            statusState = {key, variables, ok};
-            renderStatus();
-        }
-
-        function renderAccount() {
-            if (!accountState) return;
-            userEl.textContent = `${accountState.user.provider}:${accountState.user.external_id}`;
-            balanceEl.textContent = t('console.tokenCount', {count: accountState.user.token_balance});
-            usageEl.textContent = t('console.usedCount', {count: accountState.usage.total_tokens_used});
-        }
-
-        window.addEventListener('zettai-languagechange', () => {
-            renderStatus();
-            renderAccount();
-        });
-
-        async function api(path, options = {}) {
-            const res = await fetch(API_BASE + path, {
-                credentials: 'include',
-                headers: {'Content-Type': 'application/json', ...(options.headers || {})},
-                ...options
-            });
-            const data = await res.json().catch(() => ({}));
-            if (!res.ok) { const error = new Error(data.error || `HTTP ${res.status}`); error.status = res.status; throw error; }
-            return data;
-        }
-
-        async function refresh() {
-            try {
-                const me = await api('/api/me');
-                if (!me.user || !me.usage) throw new Error('API response unavailable');
-                panelEl.classList.remove('hidden');
-                accountState = me;
-                renderAccount();
-                setStatus('console.status.loggedIn', {}, true);
-            } catch (err) {
-                panelEl.classList.add('hidden');
-                accountState = null;
-                if (err.status === 401) {
-                    setStatus('console.status.loggedOut', {backend: API_BASE, error: err.message});
-                } else {
-                    setStatus('console.status.offline');
-                    ['github-login', 'google-login', 'dev-login'].forEach(id => { document.getElementById(id).disabled = true; });
-                }
-            }
-        }
-
-        document.getElementById('github-login').addEventListener('click', () => {
-            window.location.href = API_BASE + '/auth/github/start';
-        });
-        document.getElementById('google-login').addEventListener('click', () => {
-            window.location.href = API_BASE + '/auth/google/start';
-        });
-        bindAction('dev-login', async () => {
-            await api('/api/dev-login', {method: 'POST', body: JSON.stringify({email: 'founder@zett.ai'})});
-            await refresh();
-        });
-        document.getElementById('refresh-account').addEventListener('click', refresh);
-        bindAction('checkout-starter', async () => {
-            const checkout = await api('/api/checkout', {method: 'POST', body: JSON.stringify({pack: 'starter'})});
-            if (checkout.url) window.location.href = checkout.url;
-            else if (checkout.message) {
-                statusState = {raw: checkout.message, ok: true};
-                renderStatus();
-            } else {
-                setStatus('console.status.checkoutCreated', {}, true);
-            }
-        });
-        bindAction('create-token', async () => {
-            const created = await api('/api/tokens', {method: 'POST', body: JSON.stringify({name: 'default'})});
-            tokenEl.value = created.token;
-            curlEl.textContent = `curl -X POST ${API_BASE}/v1/agent/run \\\n  -H "Authorization: Bearer ${created.token}" \\\n  -H "Content-Type: application/json" \\\n  -d '{"command":"python3 -c \\"print(2**32)\\"","network":"none","timeout":30}'`;
-            opencodeCurlEl.textContent = `curl -X POST ${API_BASE}/v1/opencode/prompt \\\n  -H "Authorization: Bearer ${created.token}" \\\n  -H "Content-Type: application/json" \\\n  -d '{"prompt":"Inspect this repository and summarize the app entrypoints.","model":"local-llm/Kbenkhaled/Qwen3.5-27B-NVFP4"}'`;
-            await refresh();
-        });
-
-        function bindAction(id, action) {
-            const button = document.getElementById(id);
-            button.addEventListener('click', async () => {
-                button.disabled = true;
-                try { await action(); }
-                catch (error) { statusState = {raw: error.message, ok: false}; renderStatus(); }
-                finally { button.disabled = false; }
-            });
-        }
-        refresh();
-        lucide.createIcons();
-    </script>
+    <script>lucide.createIcons();</script>
     <script src="../assets/experience.js"></script>
 </body>
 </html>

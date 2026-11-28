@@ -5,9 +5,74 @@
     document.querySelectorAll('[data-copy-en]').forEach(element => {
       element.textContent = element.dataset[language() === 'zh' ? 'copyZh' : 'copyEn'];
     });
+    const headline = document.querySelector('.site-hero [data-i18n="hero.title"]');
+    if (headline) {
+      const parts = headline.textContent.split(language() === 'zh' ? '，' : '. ');
+      if (parts.length === 2) {
+        const accent = document.createElement('span');
+        accent.className = 'headline-accent';
+        accent.textContent = parts[1];
+        headline.replaceChildren(document.createTextNode(parts[0] + (language() === 'zh' ? '，' : '.')), accent);
+      }
+    }
   }
   translate();
   new MutationObserver(translate).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
+
+  const navigation = document.querySelector('.site-nav');
+  const menuButton = document.getElementById('site-menu-toggle');
+  const menu = document.getElementById('site-menu');
+  if (navigation && menuButton && menu) {
+    navigation.classList.add('is-enhanced');
+    const closeMenu = () => {
+      navigation.classList.remove('is-open');
+      menuButton.setAttribute('aria-expanded', 'false');
+    };
+    menuButton.addEventListener('click', () => {
+      const open = menuButton.getAttribute('aria-expanded') !== 'true';
+      menuButton.setAttribute('aria-expanded', String(open));
+      navigation.classList.toggle('is-open', open);
+    });
+    menu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+        closeMenu();
+        menuButton.focus();
+      }
+    });
+    document.addEventListener('click', event => {
+      if (!navigation.contains(event.target)) closeMenu();
+    });
+    window.matchMedia('(min-width: 901px)').addEventListener('change', closeMenu);
+  }
+
+  document.querySelectorAll('[data-fabric-select]').forEach(button => {
+    button.addEventListener('click', () => {
+      const selection = button.dataset.fabricSelect;
+      document.querySelectorAll('[data-fabric-select]').forEach(control => control.setAttribute('aria-pressed', String(control === button)));
+      document.querySelectorAll('[data-fabric-detail]').forEach(panel => { panel.hidden = panel.dataset.fabricDetail !== selection; });
+      document.querySelectorAll('[data-pool]').forEach(pool => pool.classList.toggle('is-selected', pool.dataset.pool === selection || selection === 'data' && pool.dataset.pool === 'storage'));
+    });
+  });
+
+  document.querySelectorAll('[data-copy-target]').forEach(button => {
+    button.addEventListener('click', async () => {
+      const target = document.getElementById(button.dataset.copyTarget);
+      if (!target) return;
+      try {
+        await navigator.clipboard.writeText(target.textContent);
+        button.textContent = language() === 'zh' ? '已复制' : 'Copied';
+      } catch (_) {
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(target);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        button.textContent = language() === 'zh' ? '已选中，请复制' : 'Selected — copy now';
+      }
+      window.setTimeout(() => { button.textContent = language() === 'zh' ? '复制代码' : 'Copy code'; }, 2500);
+    });
+  });
 
   document.querySelectorAll('.config-selector').forEach((selector, group) => {
     const tabs = [...selector.querySelectorAll('.config-button')];

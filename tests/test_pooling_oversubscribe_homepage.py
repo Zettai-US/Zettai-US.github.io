@@ -9,7 +9,7 @@ import unittest
 REPO_ROOT = Path(__file__).resolve().parents[1]
 INDEX_HTML = REPO_ROOT / "index.html"
 
-CAMPAIGN = "Pool Everything. Oversubscribe Everything."
+CAMPAIGN = "Your agents. Ready for action."
 RESOURCE_POOLS = {"memory", "accelerators", "storage", "data-path"}
 MEMORY_TIERS = {"hot", "warm", "cold", "capacity"}
 FABRIC_CONTROLS = {"fabric-manager", "rpu-dma", "qos-telemetry"}
@@ -17,11 +17,10 @@ FABRIC_CONTROLS = {"fabric-manager", "rpu-dma", "qos-telemetry"}
 EXPECTED_TRANSLATIONS = {
     "en": {
         "nav.fabric": "Pooling",
-        "hero.badge": "CXL-NATIVE RESOURCE FABRIC",
+        "hero.badge": "INFRASTRUCTURE FOR AI AGENTS",
         "hero.title": CAMPAIGN,
         "hero.subtitle": (
-            "Make the rack—not the node—the unit of allocation for AI "
-            "infrastructure."
+            "Connect models and tools. Give every agent room to work."
         ),
         "pooling.title": "The rack, not the node, is the unit of allocation.",
         "pooling.poolTitle": "Pool Everything.",
@@ -30,9 +29,9 @@ EXPECTED_TRANSLATIONS = {
     },
     "zh": {
         "nav.fabric": "资源池化",
-        "hero.badge": "CXL 原生资源 Fabric",
-        "hero.title": "池化一切，超配一切。",
-        "hero.subtitle": "让机架而不是单个节点，成为 AI 基础设施的资源分配单元。",
+        "hero.badge": "面向智能体的基础设施",
+        "hero.title": "让智能体，开始行动。",
+        "hero.subtitle": "连接模型与工具，为每个智能体提供执行与记忆空间。",
         "pooling.title": "让机架而不是节点，成为资源分配单元。",
         "pooling.poolTitle": "池化一切。",
         "pooling.oversubscribeTitle": "超配一切。",
@@ -117,13 +116,13 @@ class PoolingOversubscribeHomepageTests(unittest.TestCase):
             raise AssertionError(probe.stderr)
         cls.translations = json.loads(probe.stdout)
 
-    def test_campaign_is_the_homepage_message(self):
+    def test_agents_are_the_homepage_message(self):
         self.assertRegex(
             self.html,
-            r"<title>zett\.ai - Pool Everything\. Oversubscribe Everything\.</title>",
+            r"<title>zett\.ai - Your agents\. Ready for action\.</title>",
         )
         self.assertIn(
-            'content="zett.ai | Pool Everything. Oversubscribe Everything."',
+            'content="zett.ai | Your agents. Ready for action."',
             self.html,
         )
         self.assertEqual(CAMPAIGN, text_for_i18n(self.hero, "hero.title"))
