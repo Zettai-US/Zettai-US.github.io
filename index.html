@@ -14,7 +14,7 @@
     <link rel="icon" type="image/x-icon" href="favicon.ico">
 
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/site.css">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,44 +22,13 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&family=Merriweather:ital,wght@0,300;0,700;0,900;1,300&display=swap" rel="stylesheet">
 
     <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Merriweather', 'serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#f5f3ff',
-                            100: '#ede9fe',
-                            200: '#ddd6fe',
-                            400: '#a78bfa',
-                            500: '#8b5cf6',
-                            600: '#7c3aed',
-                            700: '#6d28d9',
-                            800: '#5b21b6',
-                            900: '#4c1d95',
-                        },
-                        accent: {
-                            blue: '#667eea',
-                            purple: '#764ba2',
-                            pink: '#ff6b9d',
-                            teal: '#4ecdc4',
-                            gold: '#ffd93d',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <script src="assets/vendor/lucide.min.js"></script>
+    <link rel="stylesheet" href="assets/experience.css">
+    <meta property="og:url" content="https://zettai-us.github.io/">
 </head>
-<body class="bg-white text-slate-800 font-sans antialiased selection:bg-brand-100 selection:text-brand-900">
+<body class="site-home bg-white text-slate-800 font-sans antialiased selection:bg-brand-100 selection:text-brand-900">
 
+    <a class="skip-link" href="#main-content">Skip to content / 跳转到内容</a>
     <!-- Navigation -->
     <nav class="fixed w-full bg-white/90 backdrop-blur-sm border-b border-slate-200 z-50 transition-all duration-300">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -84,11 +53,12 @@
 
                 <!-- Desktop Menu -->
                 <div class="hidden md:flex items-center space-x-4 text-sm font-medium lg:space-x-7">
-                    <a href="#pooling" class="text-slate-600 hover:text-brand-700 transition-colors" data-i18n="nav.fabric">Pooling</a>
+<a href="#products" class="text-slate-600 hover:text-brand-700" data-copy-en="Products" data-copy-zh="产品">Products</a>
                     <a href="lease/" class="text-slate-600 hover:text-brand-700 transition-colors" data-i18n="nav.lease">Leasing</a>
                     <a href="forum/" class="text-slate-600 hover:text-brand-700 transition-colors" data-i18n="nav.forum">Forum</a>
                     <a href="agent-api/" class="text-slate-600 hover:text-brand-700 transition-colors" data-i18n="nav.agentApi">Agent API</a>
                     <a href="portal/" class="text-slate-600 hover:text-brand-700 transition-colors" data-i18n="nav.portal">Investor Portal</a>
+                    <a href="https://workspace.zettai.us/pricing/" class="text-slate-600 hover:text-brand-700 transition-colors" data-i18n="nav.pricing">Pricing</a>
                     <a href="https://shop.zettai.us/" class="text-slate-600 hover:text-brand-700 transition-colors" data-i18n="nav.shop">Shop</a>
                     <button type="button" class="lang-toggle rounded-md border border-slate-200 px-3 py-1.5 text-slate-600 transition-colors hover:border-brand-200 hover:text-brand-700" aria-label="Switch language">中文</button>
                     <a href="#contact" class="px-4 py-2 bg-slate-900 text-white rounded-md hover:bg-slate-800 transition-colors" data-i18n="nav.contact">Contact</a>
@@ -107,11 +77,13 @@
         <!-- Mobile Menu Panel -->
         <div class="hidden md:hidden border-t border-slate-100 bg-white" id="mobile-menu">
             <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 shadow-lg">
-                <a href="#pooling" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-brand-700 hover:bg-slate-50" data-i18n="nav.fabric">Pooling</a>
+<a href="#products" class="mobile-link block px-3 py-2 text-slate-700" data-copy-en="Products" data-copy-zh="产品">Products</a>
+<a href="#pooling" class="mobile-link block px-3 py-2 text-slate-700" data-i18n="nav.fabric">Pooling</a>
                 <a href="lease/" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-brand-700 hover:bg-slate-50" data-i18n="nav.lease">Leasing</a>
                 <a href="forum/" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-brand-700 hover:bg-slate-50" data-i18n="nav.forum">Forum</a>
                 <a href="agent-api/" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-brand-700 hover:bg-slate-50" data-i18n="nav.agentApi">Agent API</a>
                 <a href="portal/" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-brand-700 hover:bg-slate-50" data-i18n="nav.portal">Investor Portal</a>
+                <a href="https://workspace.zettai.us/pricing/" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-brand-700 hover:bg-slate-50" data-i18n="nav.pricing">Pricing</a>
                 <a href="https://shop.zettai.us/" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-slate-700 hover:text-brand-700 hover:bg-slate-50" data-i18n="nav.shop">Shop</a>
                 <button type="button" class="lang-toggle block w-full rounded-md px-3 py-2 text-left text-base font-medium text-slate-700 hover:bg-slate-50 hover:text-brand-700" aria-label="Switch language">中文</button>
                 <a href="#contact" class="mobile-link block px-3 py-2 rounded-md text-base font-medium text-brand-700 font-bold hover:bg-slate-50" data-i18n="nav.contact">Contact</a>
@@ -120,95 +92,34 @@
     </nav>
 
     <!-- Hero Section -->
-    <header class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
-        <div class="absolute inset-0 -z-10">
-            <div class="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
-            <div class="absolute left-0 right-0 top-0 -z-10 m-auto h-[310px] w-[310px] rounded-full bg-brand-500 opacity-20 blur-[100px]"></div>
+    <header class="site-hero">
+      <div>
+        <p class="hero-kicker"><span data-i18n="hero.badge">CXL-NATIVE RESOURCE FABRIC</span></p>
+        <h1><span data-i18n="hero.title">Pool Everything. Oversubscribe Everything.</span></h1>
+        <p class="hero-subtitle" data-i18n="hero.subtitle">Make the rack—not the node—the unit of allocation for AI infrastructure.</p>
+        <p class="hero-description" data-i18n="hero.description">Pool GPU HBM, host DRAM, CXL memory, accelerators, NVMe, and data paths. Keep hot work close to compute, move colder state through policy-managed tiers, and share non-coincident peaks without giving up quotas, QoS, telemetry, or failure isolation.</p>
+        <div class="hero-actions">
+          <a href="#products" class="site-button primary"><span data-copy-en="Explore the platform" data-copy-zh="探索产品平台" >Explore the platform</span><span aria-hidden="true">↗</span></a>
+          <a href="#contact" class="site-button"><span data-copy-en="Discuss your workload" data-copy-zh="讨论你的负载" >Discuss your workload</span><span aria-hidden="true">→</span></a>
         </div>
-        <div class="absolute right-6 top-28 hidden xl:block">
-            <a href="mailto:vickie@zettai.us?subject=CXL%20Pooling%20and%20Oversubscription%20Inquiry" class="group flex items-center gap-3 rounded-md border border-brand-200 bg-white/80 px-4 py-3 text-left shadow-sm backdrop-blur-sm transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md">
-                <svg width="52" height="42" viewBox="0 0 104 84" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="flex-shrink-0">
-                    <rect x="24" y="16" width="56" height="52" rx="10" fill="#7c3aed" stroke="#4c1d95" stroke-width="3"/>
-                    <rect x="35" y="27" width="34" height="10" rx="3" fill="#e0e7ff"/>
-                    <rect x="35" y="43" width="34" height="10" rx="3" fill="#a7f3d0"/>
-                    <path d="M18 30 H8 M18 42 H8 M18 54 H8 M86 30 H96 M86 42 H96 M86 54 H96" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
-                    <circle cx="34" cy="68" r="5" fill="#14b8a6"/>
-                    <circle cx="70" cy="68" r="5" fill="#14b8a6"/>
-                    <path d="M52 68 H34 M52 68 H70 M52 68 V76" stroke="#14b8a6" stroke-width="3" stroke-linecap="round"/>
-                    <circle cx="52" cy="76" r="4" fill="#8b5cf6"/>
-                </svg>
-                <span>
-                    <span class="block text-xs font-mono font-bold uppercase tracking-wide text-brand-700" data-i18n="hero.inquiryEyebrow">Fabric Inquiry</span>
-                    <span class="block text-sm font-semibold text-slate-900" data-i18n="hero.inquiryTitle">Rack-scale CXL fabric</span>
-                    <span class="block text-xs text-slate-500" data-i18n="hero.inquiryDesc">Pooling, tiering, and integration support</span>
-                </span>
-            </a>
-        </div>
-
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-600 text-xs font-mono font-medium mb-6">
-                <span class="font-bold text-brand-700">ZETTAI</span>
-                <span class="text-slate-300">|</span>
-                <span data-i18n="hero.badge">CXL-NATIVE RESOURCE FABRIC</span>
-            </div>
-
-            <!-- Mascot -->
-            <div class="mb-6">
-                <svg width="140" height="140" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="inline-block">
-                    <rect x="60" y="40" width="80" height="120" rx="15" fill="#b19cd9" stroke="#764ba2" stroke-width="3"/>
-                    <rect x="70" y="50" width="60" height="15" rx="5" fill="#ffd93d"/>
-                    <rect x="70" y="75" width="60" height="15" rx="5" fill="#6fd8ff"/>
-                    <rect x="70" y="100" width="60" height="15" rx="5" fill="#ff6b9d"/>
-                    <rect x="70" y="125" width="60" height="15" rx="5" fill="#95e1d3"/>
-                    <circle cx="85" cy="145" r="2" fill="#333"/>
-                    <circle cx="115" cy="145" r="2" fill="#333"/>
-                    <path d="M 90 150 Q 100 155 110 150" stroke="#333" stroke-width="2" fill="none" stroke-linecap="round"/>
-                    <ellipse cx="75" cy="148" rx="8" ry="5" fill="#ffb3ba" opacity="0.6"/>
-                    <ellipse cx="125" cy="148" rx="8" ry="5" fill="#ffb3ba" opacity="0.6"/>
-                    <rect x="45" y="80" width="15" height="40" rx="7" fill="#b19cd9" stroke="#764ba2" stroke-width="2"/>
-                    <rect x="140" y="80" width="15" height="40" rx="7" fill="#b19cd9" stroke="#764ba2" stroke-width="2"/>
-                    <path d="M 60 60 Q 30 60 30 90" stroke="#667eea" stroke-width="3" fill="none" stroke-linecap="round"/>
-                    <path d="M 140 85 Q 170 85 170 115" stroke="#764ba2" stroke-width="3" fill="none" stroke-linecap="round"/>
-                </svg>
-            </div>
-
-            <h1 class="text-4xl md:text-6xl font-serif font-bold text-slate-900 tracking-tight mb-4">
-                <span data-i18n="hero.title">Pool Everything. Oversubscribe Everything.</span>
-            </h1>
-            <p class="text-xl md:text-2xl text-slate-600 font-light mb-4 max-w-3xl mx-auto" data-i18n="hero.subtitle">
-                Make the rack—not the node—the unit of allocation for AI infrastructure.
-            </p>
-            <p class="text-lg text-slate-500 mb-8" data-i18n="hero.description">
-                Pool GPU HBM, host DRAM, CXL memory, accelerators, NVMe, and data paths. Keep hot work close to compute, move colder state through policy-managed tiers, and share non-coincident peaks without giving up quotas, QoS, telemetry, or failure isolation.
-            </p>
-
-            <div class="flex flex-col md:flex-row justify-center items-center gap-4 md:gap-12 text-slate-700 font-mono text-sm border-t border-b border-slate-100 py-6 bg-white/50 backdrop-blur-sm">
-                <div class="flex items-center gap-2">
-                    <i data-lucide="layers" class="w-5 h-5 text-brand-600"></i>
-                    <span data-i18n="hero.statMemory">Pool memory</span>
-                </div>
-                <div class="flex items-center gap-2">
-                    <i data-lucide="cpu" class="w-5 h-5 text-brand-600"></i>
-                    <span data-i18n="hero.statAccelerators">Pool accelerators</span>
-                </div>
-                <div class="flex items-center gap-2">
-                    <i data-lucide="shield-check" class="w-5 h-5 text-brand-600"></i>
-                    <span data-i18n="hero.statPolicy">Oversubscribe with policy</span>
-                </div>
-            </div>
-            <a href="mailto:vickie@zettai.us?subject=CXL%20Pooling%20and%20Oversubscription%20Inquiry" class="mt-6 inline-flex items-center gap-2 rounded-md border border-brand-200 bg-white/80 px-4 py-2 text-sm font-medium text-brand-700 shadow-sm backdrop-blur-sm transition-colors hover:border-brand-300 hover:bg-brand-50 xl:hidden">
-                <span class="font-bold" data-i18n="hero.inquiryEyebrow">Fabric Inquiry</span>
-                <span class="text-slate-400">|</span>
-                <span data-i18n="hero.inquiryTitle">Rack-scale CXL fabric</span>
-                <span class="text-slate-400">|</span>
-                <span data-i18n="hero.inquiryShort">Pooling and tiering</span>
-            </a>
-        </div>
+        <p class="hero-footnote">RISC-V · XPU · CXL · Agent runtime</p>
+      </div>
+      <div class="fabric-visual" role="img" aria-label="Conceptual architecture: agent workloads connect through the Zettai resource fabric to memory, accelerators, storage and networking pools.">
+        <div class="fabric-topline"><span>ZETTAI / SYSTEM ARCHITECTURE</span><span>CONCEPT</span></div>
+        <div class="fabric-hosts"><div class="fabric-host"><i data-lucide="code-2"></i>Coding agents</div><div class="fabric-host"><i data-lucide="brain-circuit"></i>Inference</div><div class="fabric-host"><i data-lucide="database"></i>Retrieval</div></div>
+        <div class="fabric-bus"></div>
+        <div class="fabric-controller"><strong>Zettai resource fabric</strong><small>RISC-V CONTROL · RPU + DMA</small></div>
+        <div class="fabric-wire"></div>
+        <div class="fabric-pools"><div class="fabric-pool"><b>MEMORY</b>HBM / CXL</div><div class="fabric-pool"><b>COMPUTE</b>GPU / XPU</div><div class="fabric-pool"><b>STORAGE</b>NVMe</div><div class="fabric-pool"><b>DATA</b>Network</div></div>
+        <div class="fabric-caption">QUOTAS · PLACEMENT · TELEMETRY · ISOLATION</div>
+      </div>
     </header>
+    <div class="hero-rail"><span><span data-copy-en="BUILT AROUND YOUR WORKLOAD" data-copy-zh="围绕工作负载构建" >BUILT AROUND YOUR WORKLOAD</span></span><b data-i18n="hero.statMemory">Pool memory</b><b data-i18n="hero.statAccelerators">Pool accelerators</b><b data-i18n="hero.statPolicy">Oversubscribe with policy</b></div>
 
     <!-- Main Content -->
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-0">
+    <main id="main-content" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-0">
 
+<section id="get-started"><div class="section-heading"><div><p class="section-kicker">01 / GET STARTED</p><h2 data-copy-en="One platform. Your starting point." data-copy-zh="一个平台，从你的需求开始。" >One platform. Your starting point.</h2></div><p data-copy-en="Explore the hardware, connect an agent workflow, or define a pilot with our team." data-copy-zh="了解硬件、接入 Agent 工作流，或与团队一起定义试点。" >Explore the hardware, connect an agent workflow, or define a pilot with our team.</p></div><div class="entry-grid"><article class="entry-card"><span class="entry-number">01</span><h3 data-copy-en="Build with ZettEngine" data-copy-zh="基于 ZettEngine 构建" >Build with ZettEngine</h3><p data-copy-en="Explore RISC-V orchestration, XPU acceleration, and CXL/LPU memory expansion." data-copy-zh="了解 RISC-V 编排、XPU 加速与 CXL/LPU 内存扩展。" >Explore RISC-V orchestration, XPU acceleration, and CXL/LPU memory expansion.</p><a data-copy-en="Explore products →" data-copy-zh="探索产品 →" href="#products">Explore products →</a></article><article class="entry-card"><span class="entry-number">02</span><h3 data-copy-en="Connect your agents" data-copy-zh="连接你的 Agent" >Connect your agents</h3><p data-copy-en="Explore the Agent API, sandbox execution, and the OpenCode integration." data-copy-zh="了解 Agent API、沙箱执行与 OpenCode 集成。" >Explore the Agent API, sandbox execution, and the OpenCode integration.</p><a data-copy-en="View Agent API →" data-copy-zh="查看 Agent API →" href="agent-api/">View Agent API →</a></article><article class="entry-card"><span class="entry-number">03</span><h3 data-copy-en="Plan an evaluation" data-copy-zh="规划产品评估" >Plan an evaluation</h3><p data-copy-en="Discuss workload requirements, hardware configurations, and a scoped pilot lease." data-copy-zh="讨论负载需求、硬件配置和有明确范围的试点租赁。" >Discuss workload requirements, hardware configurations, and a scoped pilot lease.</p><a data-copy-en="Explore pilot options →" data-copy-zh="查看试点方案 →" href="lease/">Explore pilot options →</a></article></div></section>
         <!-- Pooling & Oversubscription -->
         <section id="pooling" class="mb-20 scroll-mt-24">
             <div class="overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 shadow-xl">
@@ -793,6 +704,7 @@
             </div>
         </section>
 
+<section id="open-source" class="evidence-band"><div><p class="section-kicker">OPEN ENGINEERING</p><h2 data-copy-en="Start with inspectable code." data-copy-zh="从可审阅的代码开始。" >Start with inspectable code.</h2><p data-copy-en="Zettbridge implements a Rust kernel provider and consumer with a two-QEMU functional model. The published validation covers 256 MiB and 8 GiB volatile pools on x86-64." data-copy-zh="Zettbridge 以 Rust 内核 provider / consumer 和双 QEMU 功能模型实现内存租约。公开验证覆盖 x86-64 上的 256 MiB 与 8 GiB 易失内存池。" >Zettbridge implements a Rust kernel provider and consumer with a two-QEMU functional model. The published validation covers 256 MiB and 8 GiB volatile pools on x86-64.</p><div class="evidence-steps"><span>APPLICATION</span><b aria-hidden="true">→</b><span>CXL REGION</span><b aria-hidden="true">→</b><span>LEASED MEMORY</span></div><p data-copy-en="These are functional-model results. Hardware performance, production availability, and deployment fit are evaluated separately." data-copy-zh="这些结果属于功能模型验证；硬件性能、生产可用性和部署适配需要分别评估。" >These are functional-model results. Hardware performance, production availability, and deployment fit are evaluated separately.</p></div><div><p class="evidence-label">SOURCE / VALIDATION / DOCUMENTATION</p><div class="evidence-links"><a href="https://github.com/Zettai-US/zettbridge"><span>Zettbridge · Rust kernel driver</span><span aria-hidden="true">↗</span></a><a href="https://github.com/Zettai-US/zettbridge/blob/HEAD/docs/validation.md"><span data-copy-en="Read the validation record" data-copy-zh="阅读验证记录" >Read the validation record</span><span aria-hidden="true">↗</span></a><a href="https://github.com/Zettai-US/Zettai-US.github.io/blob/main/docs/agent-api-mvp.md"><span data-copy-en="Agent API setup &amp; reference" data-copy-zh="Agent API 配置与参考" >Agent API setup &amp; reference</span><span aria-hidden="true">↗</span></a></div><div class="document-links"><a class="site-button" href="Zettai_White_Paper.pdf" target="_blank" rel="noopener"><span data-copy-en="White paper ↗" data-copy-zh="技术白皮书 ↗" >White paper ↗</span></a><a class="site-button" href="ZettEngine_CXL_PitchDeck_v1.pdf" target="_blank" rel="noopener"><span data-copy-en="ZettEngine deck ↗" data-copy-zh="ZettEngine 介绍 ↗" >ZettEngine deck ↗</span></a></div></div></section>
         <!-- Resources Section -->
         <section id="resources" class="mb-4">
             <h2 class="text-2xl font-serif font-bold text-slate-900 mb-8" data-i18n="resources.title">Resources & Documentation</h2>
@@ -869,7 +781,7 @@
                         <h3 class="font-bold text-slate-900" data-i18n="resources.portalTitle">Investor Portal</h3>
                     </div>
                     <p class="text-sm text-slate-600 mb-4 leading-relaxed" data-i18n="resources.portalDesc">
-                        Confidential white papers, pitch materials, lease-program diligence, and investor follow-up requests for authorized partners.
+                        Public white papers, pitch materials, and investor follow-up requests.
                     </p>
                     <a href="portal/" class="inline-flex items-center gap-1.5 text-sm font-medium text-brand-600 hover:text-brand-800 transition-colors">
                         <i data-lucide="arrow-right" class="w-4 h-4"></i>
@@ -878,10 +790,14 @@
                 </div>
             </div>
         </section>
-    </div>
+<section id="contact" class="contact-section"><div><p class="section-kicker">LET’S BUILD TOGETHER</p><h2 data-copy-en="Bring your workload.
+We’ll work through the system." data-copy-zh="带上你的工作负载，
+一起确定系统方案。" >Bring your workload.
+We’ll work through the system.</h2><p data-copy-en="Tell us what you are building and where your current infrastructure falls short. We can discuss product fit, integration, and a focused evaluation." data-copy-zh="告诉我们你正在构建什么，以及当前基础设施的瓶颈。我们可以一起讨论产品适配、集成方案与评估范围。" >Tell us what you are building and where your current infrastructure falls short. We can discuss product fit, integration, and a focused evaluation.</p><a class="contact-email" href="mailto:vickie@zettai.us">vickie@zettai.us ↗</a></div><form id="inquiry-form" class="contact-form"><label for="workload"><span data-copy-en="What are you working on?" data-copy-zh="你正在构建什么？" >What are you working on?</span><select id="workload" name="workload"><option data-copy-en="Agent infrastructure" data-copy-zh="Agent 基础设施" value="Agent infrastructure">Agent infrastructure</option><option data-copy-en="KV cache and CXL memory" data-copy-zh="KV Cache 与 CXL 内存" value="KV cache and CXL memory">KV cache and CXL memory</option><option data-copy-en="RISC-V and XPU systems" data-copy-zh="RISC-V 与 XPU 系统" value="RISC-V and XPU systems">RISC-V and XPU systems</option><option data-copy-en="Other integration" data-copy-zh="其他集成需求" value="Other integration">Other integration</option></select></label><label for="deployment"><span data-copy-en="Evaluation format" data-copy-zh="评估方式" >Evaluation format</span><select id="deployment" name="deployment"><option data-copy-en="Technical discussion" data-copy-zh="技术交流" value="Technical discussion">Technical discussion</option><option data-copy-en="Pilot lease" data-copy-zh="试点租赁" value="Pilot lease">Pilot lease</option><option data-copy-en="On-premises integration" data-copy-zh="本地部署与集成" value="On-premises integration">On-premises integration</option></select></label><label for="details"><span data-copy-en="Workload, capacity, and timeline" data-copy-zh="工作负载、容量与时间安排" >Workload, capacity, and timeline</span><textarea id="details" name="details" rows="3" maxlength="1600" required></textarea></label><button class="site-button" type="submit"><span data-copy-en="Prepare an inquiry →" data-copy-zh="生成咨询邮件 →" >Prepare an inquiry →</span></button><p data-copy-en="This prepares an email draft on your device. Nothing is submitted until you send it." data-copy-zh="将在你的设备上生成邮件草稿。只有你发送邮件后，咨询才会发出。" class="form-note">This prepares an email draft on your device. Nothing is submitted until you send it.</p><p id="inquiry-status" role="status" class="form-note"></p><a id="inquiry-draft" hidden class="site-button" href="mailto:vickie@zettai.us"><span data-copy-en="Open email draft ↗" data-copy-zh="打开邮件草稿 ↗" >Open email draft ↗</span></a></form></section>
+    </main>
 
     <!-- Footer -->
-    <footer id="contact" class="bg-slate-50 border-t border-slate-200 py-5">
+    <footer class="bg-slate-50 border-t border-slate-200 py-5">
         <div class="max-w-6xl mx-auto px-4 text-center space-y-2">
             <h3 class="font-serif font-bold text-slate-900 text-lg" data-i18n="footer.title">Let's Build Agentic Infrastructure</h3>
             <p class="text-sm text-slate-500" data-i18n="footer.subtitle">RISCV + XPU systems for agentic workloads</p>
@@ -892,9 +808,9 @@
                 </a>
             </div>
             <div class="flex justify-center items-center gap-3 text-sm">
-                <a href="/privacy.html" class="text-slate-500 hover:text-brand-600 hover:underline">Privacy Policy</a>
+                <a href="privacy.html" class="text-slate-500 hover:text-brand-600 hover:underline">Privacy Policy</a>
                 <span class="text-slate-300">&middot;</span>
-                <a href="/terms.html" class="text-slate-500 hover:text-brand-600 hover:underline">Terms of Service</a>
+                <a href="terms.html" class="text-slate-500 hover:text-brand-600 hover:underline">Terms of Service</a>
             </div>
             <p class="text-xs text-slate-400 pt-2 border-t border-slate-200 font-mono">
                 &copy; 2026 Zettai LLC &middot; zett.ai Absolute Technology
@@ -921,6 +837,7 @@
                         forum: 'Forum',
                         agentApi: 'Agent API',
                         portal: 'Investor Portal',
+                        pricing: 'Pricing',
                         shop: 'Shop',
                         contact: 'Contact'
                     },
@@ -1094,7 +1011,7 @@
                         agentBillingTitle: 'Agent Sandbox Billing',
                         agentBillingDesc: 'Metered isolated sandboxes for generic coding, research, browser, and automation agents that require RISCV isolation and XPU acceleration.',
                         portalTitle: 'Investor Portal',
-                        portalDesc: 'Confidential white papers, pitch materials, lease-program diligence, and investor follow-up requests for authorized partners.',
+                        portalDesc: 'Public white papers, pitch materials, and investor follow-up requests.',
                         openForum: 'Open Forum',
                         openLease: 'Open Lease Program',
                         openAiBilling: 'Ask about workload billing',
@@ -1117,6 +1034,7 @@
                         forum: '论坛',
                         agentApi: '智能体 API',
                         portal: '投资人门户',
+                        pricing: '定价',
                         shop: '商店',
                         contact: '联系'
                     },
@@ -1290,7 +1208,7 @@
                         agentBillingTitle: 'Agent Sandbox 计费',
                         agentBillingDesc: '面向需要 RISCV 隔离和 XPU 加速的通用 Coding、研究、浏览器和自动化 Agent 的隔离沙箱计费。',
                         portalTitle: '投资人门户',
-                        portalDesc: '面向授权伙伴的保密白皮书、融资材料、租赁方案尽调资料和投资人跟进请求入口。',
+                        portalDesc: '公开白皮书、产品介绍和投资人跟进请求入口。',
                         openForum: '打开论坛',
                         openLease: '打开租赁方案',
                         openAiBilling: '咨询负载计费',
@@ -1333,11 +1251,11 @@
                     button.setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换到中文');
                 });
 
-                localStorage.setItem('zettai-language', lang);
+                try { localStorage.setItem('zettai-language', lang); } catch (_) {}
             }
 
             document.addEventListener('DOMContentLoaded', function() {
-                var stored = localStorage.getItem('zettai-language');
+                var stored; try { stored = localStorage.getItem('zettai-language'); } catch (_) {}
                 var initial = stored || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
                 applyLanguage(initial);
 
@@ -1413,5 +1331,6 @@
             });
         });
     </script>
+    <script src="assets/experience.js"></script>
 </body>
 </html>

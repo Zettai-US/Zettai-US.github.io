@@ -8,11 +8,11 @@
 
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
 
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../assets/site.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&family=Merriweather:ital,wght@0,300;0,700;0,900;1,300&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="../assets/vendor/lucide.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/marked@4.3.0/marked.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
     <script>
@@ -31,38 +31,6 @@
         };
     </script>
     <script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js"></script>
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Merriweather', 'serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#f5f3ff',
-                            100: '#ede9fe',
-                            200: '#ddd6fe',
-                            400: '#a78bfa',
-                            500: '#8b5cf6',
-                            600: '#7c3aed',
-                            700: '#6d28d9',
-                            800: '#5b21b6',
-                            900: '#4c1d95',
-                        },
-                        ink: {
-                            950: '#111827',
-                            900: '#172033',
-                            800: '#243044',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
     <style>
         .forum-scrollbar::-webkit-scrollbar {
             width: 10px;
@@ -229,6 +197,7 @@
             top: 0 !important;
         }
     </style>
+    <link rel="stylesheet" href="../assets/experience.css">
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-brand-100 selection:text-brand-900">
     <nav class="fixed w-full bg-white/90 backdrop-blur-sm border-b border-slate-200 z-50 transition-all duration-300">
@@ -356,7 +325,7 @@
             <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
                 <div>
                     <h2 class="text-lg font-bold text-slate-950" data-i18n="modal.newTitle">New Forum Thread</h2>
-                    <p class="text-xs text-slate-500" data-i18n="modal.newDesc">Creates a public discussion in CXLMemUring/Zettai.github.io.</p>
+                    <p class="text-xs text-slate-500" data-i18n="modal.newDesc">Creates a public discussion in Zettai-US/Zettai-US.github.io.</p>
                 </div>
                 <button type="button" class="modal-close inline-flex h-9 w-9 items-center justify-center rounded-md text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900" title="Close" data-i18n-title="actions.close">
                     <i data-lucide="x" class="w-5 h-5"></i>
@@ -442,8 +411,8 @@
 
     <script>
         var REPO = {
-            owner: 'CXLMemUring',
-            name: 'Zettai.github.io'
+            owner: 'Zettai-US',
+            name: 'Zettai-US.github.io'
         };
 
         var FORUM_LABEL = 'forum';
@@ -515,7 +484,7 @@
                 },
                 modal: {
                     newTitle: 'New Forum Thread',
-                    newDesc: 'Creates a public discussion in CXLMemUring/Zettai.github.io.',
+                    newDesc: 'Creates a public discussion in Zettai-US/Zettai-US.github.io.',
                     titleLabel: 'Title',
                     titlePlaceholder: 'What should this discussion be called?',
                     categoryLabel: 'Category',
@@ -630,7 +599,7 @@
                 },
                 modal: {
                     newTitle: '新建论坛主题',
-                    newDesc: '将在 CXLMemUring/Zettai.github.io 创建公开讨论。',
+                    newDesc: '将在 Zettai-US/Zettai-US.github.io 创建公开讨论。',
                     titleLabel: '标题',
                     titlePlaceholder: '这次讨论叫什么？',
                     categoryLabel: '分类',
@@ -684,7 +653,7 @@
         };
 
         function getInitialForumLanguage() {
-            var stored = localStorage.getItem('zettai-language');
+            var stored; try { stored = localStorage.getItem('zettai-language'); } catch (_) {}
             if (stored === 'zh' || stored === 'en') return stored;
             return (navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
         }
@@ -1763,5 +1732,6 @@
         }
     </script>
     <script async src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <script src="../assets/experience.js"></script>
 </body>
 </html>

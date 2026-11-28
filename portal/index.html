@@ -6,7 +6,7 @@
     <title>Investor Portal - zett.ai</title>
 
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../assets/site.css">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,39 +14,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&family=Merriweather:ital,wght@0,300;0,700;0,900;1,300&display=swap" rel="stylesheet">
 
     <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Merriweather', 'serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#f5f3ff',
-                            100: '#ede9fe',
-                            200: '#ddd6fe',
-                            400: '#a78bfa',
-                            500: '#8b5cf6',
-                            600: '#7c3aed',
-                            700: '#6d28d9',
-                            800: '#5b21b6',
-                            900: '#4c1d95',
-                        },
-                        accent: {
-                            blue: '#667eea',
-                            purple: '#764ba2',
-                            pink: '#ff6b9d',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <script src="../assets/vendor/lucide.min.js"></script>
     <style>
         body {
             background:
@@ -136,6 +104,7 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="../assets/experience.css">
 </head>
 <body class="text-white font-sans antialiased min-h-screen selection:bg-brand-100 selection:text-brand-900">
 
@@ -183,7 +152,7 @@
                 Investor Portal
             </h1>
             <p class="text-lg text-slate-400 font-light max-w-2xl mx-auto" data-i18n="hero.subtitle">
-                Confidential documents and resources for investors and partners
+                Public documents and resources for investors and partners
             </p>
         </div>
     </header>
@@ -363,7 +332,7 @@
                     hero: {
                         badge: 'Insider Access',
                         title: 'Investor Portal',
-                        subtitle: 'Confidential documents and resources for investors and partners'
+                        subtitle: 'Public documents and resources for investors and partners'
                     },
                     docs: {
                         whitepaperTitle: 'Zettai White Paper',
@@ -478,11 +447,11 @@
                     button.setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换到中文');
                 });
 
-                localStorage.setItem('zettai-language', lang);
+                try { localStorage.setItem('zettai-language', lang); } catch (_) {}
             }
 
             document.addEventListener('DOMContentLoaded', function() {
-                var stored = localStorage.getItem('zettai-language');
+                var stored; try { stored = localStorage.getItem('zettai-language'); } catch (_) {}
                 var initial = stored || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
                 applyLanguage(initial);
 
@@ -524,5 +493,6 @@
             document.getElementById('viewer-section').scrollIntoView({ behavior: 'smooth' });
         }
     </script>
+    <script src="../assets/experience.js"></script>
 </body>
 </html>

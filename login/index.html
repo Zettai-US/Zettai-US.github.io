@@ -8,38 +8,12 @@
 
     <link rel="icon" type="image/x-icon" href="../favicon.ico">
 
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../assets/site.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&family=Merriweather:ital,wght@0,300;0,700;0,900;1,300&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Merriweather', 'serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#f5f3ff',
-                            100: '#ede9fe',
-                            200: '#ddd6fe',
-                            400: '#a78bfa',
-                            500: '#8b5cf6',
-                            600: '#7c3aed',
-                            700: '#6d28d9',
-                            800: '#5b21b6',
-                            900: '#4c1d95',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <script src="../assets/vendor/lucide.min.js"></script>
+    <link rel="stylesheet" href="../assets/experience.css">
 </head>
 <body class="min-h-screen bg-slate-950 text-white font-sans antialiased selection:bg-brand-100 selection:text-brand-900">
     <div class="absolute inset-0 -z-10">
@@ -129,7 +103,7 @@
                 </div>
 
                 <div class="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm leading-6 text-amber-900">
-                    Create a fine-grained token for <span class="font-mono font-bold">CXLMemUring/Zettai.github.io</span> with <span class="font-semibold">Issues: Read and write</span>.
+                    Create a fine-grained token for <span class="font-mono font-bold">Zettai-US/Zettai-US.github.io</span> with <span class="font-semibold">Issues: Read and write</span>.
                 </div>
 
                 <button id="login-submit" type="submit" class="inline-flex w-full items-center justify-center gap-2 rounded-md bg-slate-950 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800">
@@ -193,11 +167,11 @@
                     button.setAttribute('aria-label', normalized === 'zh' ? 'Switch to English' : '切换到中文');
                 });
 
-                localStorage.setItem('zettai-language', normalized);
+                try { localStorage.setItem('zettai-language', normalized); } catch (_) {}
             }
 
             document.addEventListener('DOMContentLoaded', function() {
-                var stored = localStorage.getItem('zettai-language');
+                var stored; try { stored = localStorage.getItem('zettai-language'); } catch (_) {}
                 var initial = stored || ((navigator.language || '').toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en');
                 applyLanguage(initial);
 
@@ -213,8 +187,8 @@
 
     <script>
         var REPO = {
-            owner: 'CXLMemUring',
-            name: 'Zettai.github.io'
+            owner: 'Zettai-US',
+            name: 'Zettai-US.github.io'
         };
 
         var TOKEN_KEY = 'zettai_forum_token';
@@ -304,10 +278,11 @@
             var params = new URLSearchParams(window.location.search);
             var requested = params.get('return') || '../forum/';
 
-            if (/^https?:\/\//i.test(requested)) return '../forum/';
-            if (requested.indexOf('//') === 0) return '../forum/';
-
-            return requested;
+            try {
+                var target = new URL(requested, window.location.href);
+                if (target.origin !== window.location.origin || !['http:', 'https:'].includes(target.protocol)) return '../forum/';
+                return target.href;
+            } catch (_) { return '../forum/'; }
         }
 
         function renderProfile(user) {
@@ -366,5 +341,6 @@
             return escapeHtml(value).replace(/`/g, '&#096;');
         }
     </script>
+    <script src="../assets/experience.js"></script>
 </body>
 </html>

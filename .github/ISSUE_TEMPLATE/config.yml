@@ -1,5 +1,5 @@
 blank_issues_enabled: true
 contact_links:
   - name: zett.ai Forum
-    url: https://zett.asplos.dev/forum/
+    url: https://zettai-us.github.io/forum/
     about: Browse and create public forum threads backed by GitHub Issues.
